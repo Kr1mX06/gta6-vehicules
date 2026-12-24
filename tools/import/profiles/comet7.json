@@ -1,0 +1,143 @@
+{
+  "name": "Comet S2 Cabrio (Pfister)",
+  "about": "Donor car: `comet7_hi`, rear engine: bone `boot` is the front lid, bone `bonnet` the engine lid. Same archive as the Coquette.",
+  "game": {
+    "title_id": "PPSA38500",
+    "version": "01.002.001"
+  },
+  "archive": {
+    "name": "vehicles_cars_sport.rpf",
+    "app0_path": "data/levels/americas/vehicles/vehicles_cars_sport.rpf",
+    "container": "levels_concat.rpf",
+    "offset": 196090934608,
+    "size": 370294544,
+    "sha256": "f7a369bd4817743e64d8140a189c1667807bd50b72c3b27315722640d2f7505f"
+  },
+  "fragment": "hash_92058099bf07c8f0",
+  "mid": {
+    "fragment": "hash_cef88580b8f15c31",
+    "model_transplant": [
+      "put=1.0:paint",
+      "style=1.0:1.0:near@0.85,-1.25,0.42",
+      "put=0.0:paintdoor",
+      "style=0.0:1.0:near@0.85,-1.25,0.42",
+      "put=2.1:trim_a",
+      "style=2.1:2.1:<-0.12",
+      "put=1.1:trim_b",
+      "style=1.1:1.1:bone:bumper_f",
+      "put=0.1:trimdoor",
+      "style=0.1:1.1:bone:bumper_f",
+      "tag=chrome:1.1:near@0.76,-0.9,0.47",
+      "tag=accent:1.1:bone:SoftTop_01",
+      "put=0.12:glass",
+      "style=0.12:0.12:near@0,0.5,0.64",
+      "put=0.2:lamps",
+      "style=0.2:0.2:>-5",
+      "bonestyle=lamp:0.2",
+      "put=0.10:lens_r",
+      "style=0.10:0.10:>-5",
+      "bonestyle=lens:0.10",
+      "put=2.4:int_a",
+      "style=2.4:2.4:>-5",
+      "put=0.5:int_b",
+      "style=0.5:0.5:>-5",
+      "put=2.5:int_c",
+      "style=2.5:2.5:>-5",
+      "put=1.6:housing",
+      "style=1.6:1.6:>-5",
+      "tag=housing:1.6:>-5:bodyshell",
+      "put=1.4:badge",
+      "style=1.4:1.4:>-5",
+      "ownuv=1.4:0.48676,0.80612,-0.06069,0.01563",
+      "empty=0.3,0.4,0.6,0.7,0.8,0.9,0.11,0.13,1.2,1.3,1.5,1.7,2.0,2.2,2.3,2.6,2.7,2.8,2.9,2.10,2.11,2.12,2.13"
+    ]
+  },
+  "bone": "bodyshell",
+  "axles": [
+    1.211,
+    -1.213,
+    -0.0695
+  ],
+  "blank_parts": {
+    "regex": "^comet7_",
+    "except": [
+      "comet7_hi",
+      "comet7",
+      "comet7_mid"
+    ]
+  },
+  "model_bone_alias": {
+    "bonnet_mesh": "boot_mesh",
+    "boot_mesh": "bonnet_mesh",
+    "taillight_l": "taillight_m",
+    "taillight_r": "taillight_m",
+    "taillight_l_glass": "taillight_m_glass",
+    "taillight_r_glass": "taillight_m_glass",
+    "Interior": "interior"
+  },
+  "model_budgets": {
+    "paint": "16200:23000",
+    "paintdoor": "2540:3300",
+    "trim_a": "42600:38500",
+    "trim_b": "34500:31000",
+    "trimdoor": "9600:8600",
+    "glass": "2950:3350",
+    "lamps": "2050:1950",
+    "lens_r": "2050:2020",
+    "int_a": "16600:15500",
+    "int_b": "4650:4000",
+    "int_c": "2000:1850",
+    "housing": "2490:2100",
+    "badge": "118:130"
+  },
+  "model_transplant": [
+    "put=1.0:paint",
+    "style=1.0:1.0:near@0.85,-1.25,0.42",
+    "put=0.0:paintdoor",
+    "style=0.0:1.0:near@0.85,-1.25,0.42",
+    "put=2.1:trim_a",
+    "style=2.1:2.1:<-0.12",
+    "put=1.1:trim_b",
+    "style=1.1:1.1:bone:bumper_f",
+    "put=0.1:trimdoor",
+    "style=0.1:1.1:bone:bumper_f",
+    "tag=chrome:1.1:near@0.76,-0.9,0.47",
+    "tag=accent:1.1:bone:SoftTop_01",
+    "put=0.14:glass",
+    "style=0.14:0.14:near@0,0.5,0.64",
+    "put=0.2:lamps",
+    "style=0.2:0.2:>-5",
+    "bonestyle=lamp:0.2",
+    "put=0.12:lens_r",
+    "style=0.12:0.12:>-5",
+    "bonestyle=lens:0.12",
+    "put=2.4:int_a",
+    "style=2.4:2.4:>-5",
+    "put=0.5:int_b",
+    "style=0.5:0.5:>-5",
+    "put=2.5:int_c",
+    "style=2.5:2.5:>-5",
+    "put=1.6:housing",
+    "style=1.6:1.6:>-5",
+    "tag=housing:1.6:>-5:bodyshell",
+    "put=1.4:badge",
+    "style=1.4:1.4:>-5",
+    "ownuv=1.4:0.48676,0.80612,-0.06069,0.01563",
+    "empty=0.3,0.4,0.6,0.7,0.8,0.9,0.10,0.11,0.13,0.15,1.2,1.3,1.5,1.7,1.8,2.0,2.2,2.3,2.6,2.7,2.9,2.11,2.12,2.13",
+    "move=2.8:-1,-.15:-0.3458,0.4734,0.3913:1.08,1,.97:1,0:.04,.35",
+    "move=2.10:-1,-.15:-0.3458,0.4734,0.3913:1.08,1,.97:1,0:.04,.35",
+    "move=2.8:-.15,1,.2,.42:0.0237,0.4387,0.3432:1.12,1,.87:0,0",
+    "move=2.8:-.15,1,.43,.6:0.0000,0.6389,0.4495:1.85,1,1.72:-10,0"
+  ],
+  "hinge_bones": {
+    "door_dside_f": "door_dside_f",
+    "door_pside_f": "door_pside_f",
+    "bonnet": "boot",
+    "boot": "bonnet",
+    "plate_r": "plate_r"
+  },
+  "badge_texture": {
+    "pack": "data/ttdb/vehicles/ttdb_vehicles.ttpf",
+    "texture": "hash_C5F5A03A7E02C750"
+  }
+}

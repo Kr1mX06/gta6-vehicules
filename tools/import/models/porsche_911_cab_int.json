@@ -1,0 +1,235 @@
+{
+ "about": "Porsche 911 Carrera S Cabriolet 992 (2019) by ddiaz-design (Sketchfab, CC BY; from Racing Master). Prepared by game/custom/porsche/outils/prep.py: objects named <part>#<object>. Model frame: metres, +Y front, Z up.",
+ "lamp_emissive": "game/custom/porsche/src/modele/T_Light_E.png",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180
+ },
+ "wheels": {
+  "empties": [
+   "Roue FL",
+   "Roue FR",
+   "Roue RL",
+   "Roue RR"
+  ]
+ },
+ "object_parts": [
+  [
+   "porte#",
+   "door"
+  ],
+  [
+   "retro#",
+   "mirror"
+  ],
+  [
+   "capot#",
+   "bonnet",
+   "paint",
+   "black",
+   "chrome"
+  ],
+  [
+   "moteur#",
+   "boot",
+   "paint",
+   "black",
+   "chrome"
+  ]
+ ],
+ "materials": [
+  [
+   "Ani_Exhaust",
+   "chrome"
+  ],
+  [
+   "SK_Exhaust",
+   "chrome"
+  ],
+  [
+   "|MI_Logo1",
+   "badge"
+  ],
+  [
+   "|MI_Glass_Light",
+   "lens"
+  ],
+  [
+   "|MI_Glass_006",
+   "lens"
+  ],
+  [
+   "|MI_Light1",
+   "lamp"
+  ],
+  [
+   "|MI_Mirror1",
+   "chrome"
+  ],
+  [
+   "|MI_Glass1",
+   "glass"
+  ],
+  [
+   "Roof_Cloth_New1",
+   "accent"
+  ],
+  [
+   "|MI_1228010001",
+   "paint"
+  ],
+  [
+   "|MI_Engine",
+   "engine"
+  ],
+  [
+   "Leather",
+   "interior"
+  ],
+  [
+   "phong2",
+   "interior"
+  ],
+  [
+   "Cabin",
+   "interior"
+  ],
+  [
+   "Fablic",
+   "interior"
+  ],
+  [
+   "Dashboard",
+   "interior"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "parts": {
+  "door": {},
+  "mirror": {},
+  "bonnet": {
+   "y_min": 1.0
+  },
+  "boot": {
+   "surface": 0.08
+  },
+  "seats": {
+   "abs_x": [
+    0.1,
+    0.7
+   ],
+   "y": [
+    -0.85,
+    0.3
+   ],
+   "z": [
+    0.15,
+    1.2
+   ]
+  },
+  "underside_z_max": 0.3,
+  "front_housing": "chrome",
+  "lamp_y": [
+   1.2,
+   -1.2
+  ],
+  "lens_front_y_min": 1.4,
+  "lens_rear_y_max": -1.4,
+  "floor_z_max": 0.4
+ },
+ "badge": {
+  "roundel": [
+   0.47,
+   0.5,
+   0.7
+  ]
+ },
+ "sharp_deg": 75,
+ "split_lamps": true,
+ "min_size": {
+  "lens": 0.12
+ },
+ "fine_share": 0.66,
+ "fine": [
+  [
+   [
+    -0.89,
+    -0.56,
+    0.25
+   ],
+   [
+    -0.7,
+    0.71,
+    0.89
+   ]
+  ],
+  [
+   [
+    0.7,
+    -0.56,
+    0.25
+   ],
+   [
+    0.89,
+    0.71,
+    0.89
+   ]
+  ]
+ ],
+ "unseen": "game/custom/porsche/masque.npz",
+ "interior_looks": [
+  [
+   "MI_Cabin_Noise4",
+   "metal",
+   "trim_a"
+  ],
+  [
+   "MI_ChangeA_Cabin",
+   "plast",
+   "trim_a"
+  ],
+  [
+   "Leather_C1",
+   "cuir",
+   null
+  ],
+  [
+   "MI_Fablic_A1",
+   "tapis",
+   "int_b"
+  ],
+  [
+   "Fablic_B1",
+   "siege",
+   "int_a"
+  ],
+  [
+   "Leather_B1",
+   "siege",
+   "int_a"
+  ],
+  [
+   "phong2",
+   "siege",
+   "int_a"
+  ],
+  [
+   "LeatherN",
+   "siege",
+   "int_a"
+  ],
+  [
+   "Leather_A1",
+   "siege",
+   "int_a"
+  ],
+  [
+   "Dashboard",
+   "plast",
+   "trim_a"
+  ]
+ ]
+}

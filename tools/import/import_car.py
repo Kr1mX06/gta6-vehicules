@@ -519,6 +519,13 @@ def build_model(prof, src, map_path, name):
         run([sys.executable, TOOLS / "import" / "move_hinges.py", result, row_start(result, frag),
              work / "raw", *moves])
         raw_export(result, frag, work / "raw")
+        plate = [m for m in moves if m.startswith("plate_")]
+        mid = prof["mid"]["fragment"] if prof.get("mid") and (work / "groups_mid").exists() else None
+        if plate and mid:                       # the mid model has its own skeleton
+            raw_export(result, mid, work / "raw_mid")
+            run([sys.executable, TOOLS / "import" / "move_hinges.py", result, row_start(result, mid),
+                 work / "raw_mid", *plate])
+            raw_export(result, mid, work / "raw_mid")
     print(f"\ndone: {rel(result)}\nnext: python tools/import/import_car.py install {name}")
 
 

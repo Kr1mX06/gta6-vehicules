@@ -1,0 +1,75 @@
+diff --git a/crates/io/or-io/src/gta6/headerless/geometry_encode.rs b/crates/io/or-io/src/gta6/headerless/geometry_encode.rs
+index a1d88e5c..1a227b94 100644
+--- a/crates/io/or-io/src/gta6/headerless/geometry_encode.rs
++++ b/crates/io/or-io/src/gta6/headerless/geometry_encode.rs
+@@ -169,6 +169,10 @@ pub(super) fn s16_pair(uv: [f32; 2]) -> Option<[u8; 4]> {
+ 
+ /// Most vertices and triangles a meshlet holds, its local indices being 7 bits.
+ const MESHLET_LIMIT: usize = 128;
++/// How far behind the meshlet's newest vertex a triangle may still name one. Every stock triangle
++/// measured (269,470 on the Coquette) stays within 31; a build that passed it hung the PS5's geometry
++/// engine. A vertex further back is listed again.
++const REUSE_WINDOW: usize = 31;
+ 
+ /// A meshlet: its vertices in the order its triangles first use them, and its triangles as
+ /// indices into that list.
+@@ -184,23 +188,13 @@ pub(super) fn meshlets(triangles: &[[u32; 3]]) -> Vec<Meshlet> {
+     let mut out = Vec::new();
+     let mut current = Meshlet::default();
+     for t in triangles {
+-        let new = (0..3)
+-            .filter(|&c| !current.vertices.contains(&t[c]) && !t[..c].contains(&t[c]))
+-            .count();
+-        if current.triangles.len() == MESHLET_LIMIT || current.vertices.len() + new > MESHLET_LIMIT
+-        {
++        let mut placed = place(&current.vertices, t);
++        if current.triangles.len() == MESHLET_LIMIT || placed.1.len() > MESHLET_LIMIT {
+             out.push(std::mem::take(&mut current));
++            placed = place(&[], t);
+         }
+-        let local = t.map(|v| {
+-            let at = match current.vertices.iter().position(|x| *x == v) {
+-                Some(at) => at,
+-                None => {
+-                    current.vertices.push(v);
+-                    current.vertices.len() - 1
+-                }
+-            };
+-            at as u8
+-        });
++        let (local, vertices) = placed;
++        current.vertices = vertices;
+         current.triangles.push(local);
+     }
+     if !current.triangles.is_empty() {
+@@ -209,6 +203,30 @@ pub(super) fn meshlets(triangles: &[[u32; 3]]) -> Vec<Meshlet> {
+     out
+ }
+ 
++/// `t` as places in `held`, with the vertices it adds: one it does not hold, or one it holds only
++/// further than [`REUSE_WINDOW`] behind the newest vertex the triangle then has.
++fn place(held: &[u32], t: &[u32; 3]) -> ([u8; 3], Vec<u32>) {
++    let mut again = [false; 3];
++    loop {
++        let mut vertices = held.to_vec();
++        let at: [usize; 3] = std::array::from_fn(|c| {
++            let known = match again[c] {
++                true => vertices[held.len()..].iter().position(|x| *x == t[c]).map(|p| p + held.len()),
++                false => vertices.iter().rposition(|x| *x == t[c]),
++            };
++            known.unwrap_or_else(|| {
++                vertices.push(t[c]);
++                vertices.len() - 1
++            })
++        });
++        let newest = vertices.len() - 1;
++        match (0..3).find(|&c| newest - at[c] > REUSE_WINDOW) {
++            Some(c) => again[c] = true,
++            None => return (at.map(|p| p as u8), vertices),
++        }
++    }
++}
++
+ /// The radius word half and the centre words of a sphere about `points` that holds every one:
+ /// the centre of their box on the 1/16 m grid, coarsened by the exponent until each field fits
+ /// 12 bits, and the f16 radius rounded up.

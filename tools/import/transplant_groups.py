@@ -22,6 +22,9 @@ ownuv: ownuv=<mesh>.<prim>:<su>,<sv>,<ou>,<ov> keeps the group's own UV (wrapped
        scaled and offset into a box of the slot's texture, after any style.
 empty: the primitive keeps only one tiny triangle (its first three vertices, 1 mm apart at the
        bone's origin), so the part disappears.
+move:  move=<mesh>.<prim>:<xmin>,<xmax>[,<zmin>,<zmax>]:<cx>,<cy>,<cz>:<sx>,<sy>,<sz>:<rx>,<rz>[:<x0>,<k>] keeps the donor's own part (dials, screens) but
+       scales its vertices with xmin <= x < xmax about their box centre, turns them (degrees, about x then z) and
+       puts that centre at cx,cy,cz. x0,k: past x0 from the centre the sides come towards the driver by k per metre.
 The geometry must stay within the old vertex and triangle counts to be patched in place.
 """
 import json
@@ -32,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 src_dir, stem, groups_dir, out_dir, bone = sys.argv[1:6]
-puts, empties, styles, tag_rules, part_bones, bone_styles, own_uv = {}, set(), {}, {}, {}, {}, {}
+puts, empties, styles, tag_rules, part_bones, bone_styles, own_uv, moves = {}, set(), {}, {}, {}, {}, {}, {}
 for a in sys.argv[6:]:
     if a.startswith("put="):
         where, grp = a[4:].split(":")
@@ -64,6 +67,9 @@ for a in sys.argv[6:]:
         where, xf = a[6:].split(":")
         m, p = map(int, where.split("."))
         own_uv[(m, p)] = tuple(float(x) for x in xf.split(","))
+    elif a.startswith("move="):
+        where, *xf = a[5:].split(":")
+        moves.setdefault(tuple(map(int, where.split("."))), []).append([[float(x) for x in v.split(",")] for v in xf])
     elif a.startswith("empty="):
         for w in a[6:].split(","):
             m, p = map(int, w.split("."))
@@ -185,6 +191,10 @@ def select(src, selector):
     if selector.startswith("bone:"):
         j = joints.index(selector[5:])
         return read(src["JOINTS_0"])[:, 0] == j
+    if selector.startswith("near@"):    # near@x,y,z: the one place nearest that point, on the upper side
+        d = np.linalg.norm(read(src["POSITION"]) - np.array([float(x) for x in selector[5:].split(",")]), axis=1)
+        d[read(src["NORMAL"])[:, 2] <= 0] = np.inf
+        return d == d.min()
     z = read(src["POSITION"])[:, 2]
     return z < float(selector[1:]) if selector[0] == "<" else z > float(selector[1:])
 
@@ -318,6 +328,25 @@ for mi, mesh in enumerate(g["meshes"]):
             prim["attributes"] = new
             prim["indices"] = write(prim["indices"], np.array([[0], [1], [2]]))
             print(f"empty {mi}.{pi:<2} (was {old_n} / {old_t})")
+
+for (mi, pi), rules in moves.items():
+    attrs = g["meshes"][mi]["primitives"][pi]["attributes"]
+    pos = read(attrs["POSITION"]).astype(np.float64)
+    old = pos.copy()
+    for (x0, x1, *zz), centre, size, (rx, rz), *bend in rules:
+        k = (old[:, 0] >= x0) & (old[:, 0] < x1)
+        if zz:
+            k &= (old[:, 2] >= zz[0]) & (old[:, 2] < zz[1])
+        a, b = np.radians([rx, rz])
+        turn = (np.array([[np.cos(b), -np.sin(b), 0], [np.sin(b), np.cos(b), 0], [0, 0, 1]])
+                @ np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]))
+        mid = (old[k].min(0) + old[k].max(0)) / 2
+        pos[k] = ((old[k] - mid) * size) @ turn.T + centre
+        if bend:
+            pos[k, 1] -= bend[0][1] * np.maximum(np.abs(pos[k, 0] - centre[0]) - bend[0][0], 0)
+        print(f"move  {mi}.{pi:<2} {int(k.sum())} verts {old[k].min(0).round(3)}..{old[k].max(0).round(3)} -> "
+              f"{pos[k].min(0).round(3)}..{pos[k].max(0).round(3)}")
+    attrs["POSITION"] = write(attrs["POSITION"], pos)
 
 for (mi, name), alt in sorted(MOVED.items()):
     print(f"model {mi}: {name} is not one of its bones, bound to {alt} instead")
