@@ -24,12 +24,15 @@ Auteurs et licences lus sur Sketchfab le 24/12/2026, revérifiés dans les fichi
 | [2020 Ferrari F8 Tributo](https://sketchfab.com/3d-models/8a86c4d634f64f8b8ee836bc93fa6ac8) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2023 Ferrari SF90 XX Stradale](https://sketchfab.com/3d-models/2c80c667232544649328cf3589921bcd) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
 | [2018 Lamborghini Huracan Performante](https://sketchfab.com/3d-models/eb4e7f5e580d4cd298851ca67f6e284e) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
+| [2024 Audi RS6 Avant GT](https://sketchfab.com/3d-models/e74dce0d5b294381a979627513ca9f30) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
+| [2025 BMW M5 G99 Touring](https://sketchfab.com/3d-models/2a9a46b0d2a34dd4947be27ce6c98d3d) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2019 Bugatti Divo](https://sketchfab.com/3d-models/7849e9f9cf2347c28fb5e41b1629991c) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2022 Lamborghini Aventador LP780-4 Ultimae](https://sketchfab.com/3d-models/714a8795e58442258f96bd364b9096b1) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
 | [2016 Pagani Huayra BC](https://sketchfab.com/3d-models/013a102992cb4dda9035e018b7a6addb) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 
 - BMW i8 : mise en ligne par JaDin854040565. D'après les notes du projet, le modèle vient de **vecarz**. Le contour « i8 » (`bmw_i8_embleme.npz`) en est tiré.
 - Porsche 911 : la page indique « Based on a Racing Master 3d model » et crédite [GM25](https://www.facebook.com/p/GM25-100042237200164/).
+- Audi RS6 : la page indique « Based on a CSR2 3d model » et crédite ZD 3D Modelling and Design. BMW M5 : même mention, crédit [GM25](https://www.facebook.com/p/GM25-100042237200164/).
 - Changements : découpe par pièces, mise à l'échelle, allègement, lettres, feux, logos, jantes et matières refaits.
 
 ## Modèles repérés, pas encore utilisés

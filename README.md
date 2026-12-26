@@ -13,28 +13,30 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 | Pagani Huayra BC 2016 | Zorrusso | [Ddiaz Design](https://sketchfab.com/3d-models/013a102992cb4dda9035e018b7a6addb) |
 | McLaren Senna 2019 | Emerus | [Ddiaz Design](https://sketchfab.com/3d-models/6924eb7b4dde44b19d87c8c31edc74b4) |
 | Bugatti Divo 2019 | Thrax | [Ddiaz Design](https://sketchfab.com/3d-models/7849e9f9cf2347c28fb5e41b1629991c) |
+| Audi RS6 Avant GT 2024 | Jugular | [Ddiaz Design](https://sketchfab.com/3d-models/e74dce0d5b294381a979627513ca9f30) |
+| BMW M5 Touring G99 2025 | Schafter V12 | [Ddiaz Design](https://sketchfab.com/3d-models/2a9a46b0d2a34dd4947be27ce6c98d3d) |
 
-**Refaire une voiture de zéro : [METHODE.md](METHODE.md)**
+**Refaire une voiture de zéro : [METHODE.md](METHODE.md)** · Évolution : [JOURNAL.md](JOURNAL.md)
 
 ## Ajouté ici
 
 | Où | Quoi |
 |---|---|
 | `tools/import/` | ajustement des pièces, faces visibles, jours fermés, retouches i8, os et pièces, intérieurs |
-| `tools/import/models/`, `profiles/` | fiches des 9 modèles et des 9 voitures remplacées |
+| `tools/import/models/`, `profiles/` | fiches des modèles et des voitures remplacées |
 | `tools/patches/openrage/0004-…` | correctif openrage |
 | `tools/console/pose_*.sh` | pose sur la PS5 et retour arrière. Adresse à donner : `PS5_HOST=... sh pose_...` |
 | `outils/porsche`, `outils/i8`, `outils/i8v12` à `i8v14` | fabrication de la 911 et de l'i8 (lettres, blasons, feux, plaque, vitres, rendus) |
-| `outils/super` | les 7 autres : `voiture.py <nom> tout`, puis `outils/finit.sh <super, hyper ou sport>` ; `tout_refaire.sh` refait tout |
+| `outils/super` | les autres : `voiture.py <nom> tout`, puis `outils/finit.sh <super, hyper ou sport>` ; `tout_refaire.sh` refait tout |
 | `outils/jantes` | vraies jantes |
 | `outils/*.sh`, `openrage-wsl.cmd` | compiler les outils sous WSL, sans Docker |
-| `menu/ch_vraies.h` | page « Vraies voitures », déjà dans le [menu CHAMPION](https://github.com/Kr1mX06/gta6-menu-champion) version 17 |
+| `menu/ch_vraies.h` | page « Vraies voitures », déjà dans le [menu CHAMPION](https://github.com/Kr1mX06/gta6-menu-champion) |
 | `voitures-europe/` | suite : plan et 321 modèles de France et d'Europe |
 | `liste_vraies_voitures.md` | 51 modèles repérés pour la suite |
 
 Les scripts de `outils/` attendent le projet dans `C:\ps5-autoloader\krims-menu\vimod` et leurs fichiers dans `game/custom/`.
 Dans le projet, `outils/i8` s'appelle `game/custom/i8v11/outils`, `outils/porsche` s'appelle `game/custom/porsche/outils`, les autres gardent leur nom.
-Copie du 26/12/2026 : retouches encore en cours, dernier lot posé sur la PS5 le 26/12/2026 à 06h46, retour en jeu attendu.
+Retouches encore en cours.
 
 ## Pas dans ce dépôt
 

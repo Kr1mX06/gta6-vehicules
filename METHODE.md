@@ -45,7 +45,8 @@ Profils déjà faits (`tools/import/profiles/`), positions dans `levels_concat.r
 |---|---|---|---|
 | `vehicles_cars_super` | 196638881904 | 92142992 | vitello, tempesta, furia |
 | `vehicles_cars_c06c9f37` = `vehicles_cars_hyper` | 192432766768 | 90100560 | emerus, thrax, zorrusso |
-| `vehicles_cars_sport` | 196090934608 | 370294544 | coquette, comet7, italirsx |
+| `vehicles_cars_sport` | 196090934608 | 370294544 | coquette, comet7, italirsx, rs6 (Jugular) |
+| `vehicles_cars_sedan` | 195211042528 | 879892080 | m5 (Schafter V12) |
 | `vehicles_cars_compact` | 191803837376 | 74723776 | aucun |
 | `vehicles_wheels` | 201012267184 | 797232656 | jantes |
 
@@ -198,7 +199,7 @@ Tout couper vite, GTA fermé : renommer le dossier `PPSA38500` ci-dessus et reti
 | Volant de travers | l'animation remet l'os `steeringwheel` à sa place | déplacer `steer_parent` avec `move_subtree.py` |
 | Archive refusée, « past » ou « not taken back » | une pièce dépasse sa place | moins de triangles dans ce groupe |
 
-Au-delà d'environ 30 m, le jeu montre encore la voiture d'origine.
+De loin et pendant le chargement, le jeu montre la voiture d'origine tant qu'on ne l'a pas remplacée : `loin.py <archive> ecrit`, puis `bas.py <voiture>` et `bas_pose.py <archive>`. À refaire après chaque assemblage.
 
 Certaines corrections ont été contrôlées sur PC mais pas toutes confirmées en jeu. Cette marche à suivre est tirée des scripts et des notes ; elle n'a pas encore été refaite en entier depuis un dossier vide. Essayés le 26/12/2026 : `installe.sh`, et les relevés `slots.py` et `mat.py`, qui redonnent ceux de la Tempesta.
 
