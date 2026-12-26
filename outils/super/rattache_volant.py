@@ -3,7 +3,7 @@ import sys,json,os,shutil,struct,subprocess;sys.path[:0]=['../../../tools/resear
 S='C:/ps5-autoloader/krims-menu/vimod/game/custom/super/';R=S+'../../../';I8=R+'game/custom/i8v13/relu/hash_'
 for l in open(S+'usure_ecu.py',encoding='utf8').read().split('\n'):
     if l.startswith(('A=dict','H=dict')):exec(l)
-v=sys.argv[1];W=sys.argv[2:]==['ecrit'];a,*h=H[v];st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','sport':S+'italirsx/liste.json'}[a],encoding='utf8'))}
+v=sys.argv[1];W=sys.argv[2:]==['ecrit'];a,*h=H[v];st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[a],encoding='utf8'))}
 def lit(q):
     subprocess.run([sys.executable,S+'sort.py',v],check=True);return V.load(S+f'final/{v}/{q}')
 def ilots(P,T):

@@ -1,0 +1,313 @@
+{
+ "about": "BMW M5 G99 Touring 2025 by Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0). Four doors and a hatch, loose panels. Model frame: metres, +Y front, Z up, ground at 0.",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180,
+  "drop_objects": [
+   "Icosphere"
+  ],
+  "drop_empties": [
+   "Calliper"
+  ]
+ },
+ "wheels": {
+  "empties": [
+   "3DWheel Front L",
+   "3DWheel Front R",
+   "3DWheel Rear L",
+   "3DWheel Rear R"
+  ]
+ },
+ "materials": [
+  [
+   "ManufacturerPlate",
+   "drop"
+  ],
+  [
+   "WindowInside",
+   "drop"
+  ],
+  [
+   "red_glass",
+   "lens"
+  ],
+  [
+   "Paint_Geo",
+   "paint"
+  ],
+  [
+   "Window_Material",
+   "glass"
+  ],
+  [
+   "Light_Geo",
+   "lamp"
+  ],
+  [
+   "EngineA",
+   "engine"
+  ],
+  [
+   "SeatBelt",
+   "interior"
+  ],
+  [
+   "Interior",
+   "interior"
+  ],
+  [
+   "Base_Material",
+   "underside"
+  ],
+  [
+   "BadgeA",
+   "badge"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "parts": {
+  "door": {
+   "abs_x": [
+    0.57,
+    0.99
+   ],
+   "inner_x_or_long": [
+    0.59,
+    0.7
+   ],
+   "y": [
+    -0.35,
+    0.97
+   ],
+   "z": [
+    0.2,
+    1.46
+   ],
+   "not_objects": [
+    "SeatBelt"
+   ],
+   "y_card": 0.99,
+   "card_bone": "doorcard_%s_f"
+  },
+  "door_r": {
+   "abs_x": [
+    0.57,
+    0.99
+   ],
+   "inner_x_or_long": [
+    0.59,
+    0.7
+   ],
+   "y": [
+    -1.37,
+    -0.17
+   ],
+   "z": [
+    0.2,
+    1.46
+   ],
+   "not_objects": [
+    "SeatBelt"
+   ],
+   "card_bone": "doorcard_%s_r"
+  },
+  "mirror": {
+   "abs_x_min": 1.0,
+   "centre_y": [
+    0.4,
+    0.75
+   ],
+   "centre_z": [
+    0.95,
+    1.15
+   ]
+  },
+  "bonnet": {
+   "roles": [
+    "paint",
+    "black",
+    "chrome",
+    "accent"
+   ],
+   "y_min": 0.9,
+   "z_min": 0.7,
+   "min_width": 0.95,
+   "abs_centre_x_max": 0.3
+  },
+  "boot": {
+   "abs_x_max": 0.69,
+   "y": [
+    -2.56,
+    -1.58
+   ],
+   "z_min": 0.6,
+   "surface": 3,
+   "lamps": [
+    "brakelight_l",
+    "brakelight_r"
+   ]
+  },
+  "seats": {
+   "abs_x": [
+    0.05,
+    0.8
+   ],
+   "y": [
+    -1.45,
+    0.4
+   ],
+   "z": [
+    0.15,
+    1.25
+   ]
+  },
+  "underside_z_max": 0.3,
+  "front_housing": "black",
+  "lamp_y": [
+   1.4,
+   -1.7
+  ],
+  "lens_front_y_min": 1.85,
+  "lens_rear_y_max": -1.95,
+  "floor_z_max": 0.0
+ },
+ "lamp_emissive": "game/custom/super/m5/tex/allume.png",
+ "split_lamps": true,
+ "fallback": {
+  "paintdoor": "trimdoor",
+  "int_a": "trim_a",
+  "int_b": "trim_a",
+  "int_c": "trim_a"
+ },
+ "badge": {
+  "all": true
+ },
+ "sharp_deg": 75,
+ "unseen": "game/custom/super/m5/masque.npz",
+ "interior_box": [
+  [
+   -0.85,
+   -1.35,
+   0.1
+  ],
+  [
+   0.85,
+   0.98,
+   1.42
+  ]
+ ],
+ "sharp_by": {
+  "paint@": 32
+ },
+ "interior_texture": "InteriorA",
+ "grey_from": 0.35,
+ "interior_looks": [
+  [
+   "*colour",
+   "rouge",
+   null
+  ],
+  [
+   "*grey",
+   "metal",
+   null
+  ],
+  [
+   "*dark",
+   "cuir",
+   null
+  ],
+  [
+   "Carbon",
+   "carbone",
+   null
+  ],
+  [
+   "InteriorTilling",
+   "tissu",
+   null
+  ],
+  [
+   "SeatBelt",
+   "ceinture",
+   null
+  ]
+ ],
+ "fine_underside": false,
+ "fold_normals": true,
+ "fine_zone": [
+  [
+   -1.2,
+   -2.75,
+   0
+  ],
+  [
+   1.2,
+   -1.95,
+   1.2
+  ]
+ ],
+ "fine_share": 0.5,
+ "piece_roles": [
+  [
+   "glass",
+   "drop",
+   null,
+   [
+    -0.5,
+    2.4,
+    0.5
+   ],
+   [
+    0.5,
+    2.56,
+    0.83
+   ]
+  ]
+ ],
+ "badge_big": 0.2,
+ "unseen_keep": [
+  [
+   [
+    -0.4,
+    -2.6,
+    0.6
+   ],
+   [
+    0.4,
+    -2.3,
+    0.97
+   ]
+  ],
+  [
+   [
+    -0.87,
+    -2.5,
+    0.3
+   ],
+   [
+    0.87,
+    -1.25,
+    1.45
+   ]
+  ]
+ ],
+ "split_hidden": true,
+ "unseen_bay": [
+  [
+   [
+    -0.85,
+    0.9,
+    0.3
+   ],
+   [
+    0.85,
+    2.45,
+    1.08
+   ]
+  ]
+ ]
+}

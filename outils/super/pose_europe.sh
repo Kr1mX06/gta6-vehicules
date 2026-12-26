@@ -1,0 +1,2 @@
+# pose groupee 26/12 : super hyper sport(RS6) sedan(M5) textures jantes
+cd /c/ps5-autoloader/krims-menu/vimod/game/custom && bash ../../tools/console/pose_voitures.sh pose ${1:-10} super=super/tempesta/out/vehicles_cars_super.rpf hyper=super/zorrusso/out/vehicles_cars_c06c9f37.rpf sport=super/rs6/out/vehicles_cars_sport.rpf sedan=super/m5/out/vehicles_cars_sedan.rpf tex=super/tex/textures_v13.ttpf jantes=jantes/out4/vehicles_wheels.rpf

@@ -1,0 +1,53 @@
+{
+ "carte": "rs6_avant_gt",
+ "coupes": {
+  "groups": {
+   "paint": "13250:19900",
+   "paintdoor": "4200:6050",
+   "trim_a": "62000:59000",
+   "trim_b": "18400:19000",
+   "trimdoor": "7000:7600",
+   "glass": "2150:2400",
+   "lamps": "3850:3400",
+   "lens_f": "440:760",
+   "lens_r": "2100:2150",
+   "housing": "1770:1500",
+   "badge": "900:1000",
+   "paintin": "2700:2900",
+   "cache": "7300:7600"
+  },
+  "groups_mid": {
+   "paint": "11000:13000",
+   "paintdoor": "2700:3150",
+   "trim_a": "38500:32000",
+   "trim_b": "13000:11400",
+   "trimdoor": "4300:4000",
+   "glass": "1550:1720",
+   "lamps": "2050:1600",
+   "lens_f": "310:510",
+   "lens_r": "1500:1260",
+   "housing": "1060:780",
+   "badge": "900:1000",
+   "paintin": "1700:1500",
+   "cache": "4500:3900"
+  }
+ },
+ "cap": {
+  "groups": 62000,
+  "groups_mid": 38500
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/rs6/atlas.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ },
+ "fusion": [
+  [
+   "trimdoor",
+   "paintin"
+  ],
+  [
+   "trimdoor",
+   "cache"
+  ]
+ ]
+}

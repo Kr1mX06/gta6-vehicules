@@ -1,0 +1,53 @@
+{
+ "carte": "m5_g99_touring",
+ "coupes": {
+  "groups": {
+   "paint": "13900:20400",
+   "paintdoor": "6650:9100",
+   "trim_a": "61000:59500",
+   "trim_b": "14300:13800",
+   "trimdoor": "7300:7300",
+   "glass": "1850:2200",
+   "lamps": "3500:3600",
+   "lens_f": "560:780",
+   "lens_r": "1390:1450",
+   "housing": "3000:2900",
+   "badge": "900:1000",
+   "paintin": "4000:3900",
+   "cache": "8500:8300"
+  },
+  "groups_mid": {
+   "paint": "10400:13400",
+   "paintdoor": "4000:4600",
+   "trim_a": "38500:34000",
+   "trim_b": "8900:7300",
+   "trimdoor": "3900:3400",
+   "glass": "1350:1540",
+   "lamps": "2000:1760",
+   "lens_f": "410:420",
+   "lens_r": "910:915",
+   "housing": "2100:1900",
+   "badge": "900:1000",
+   "paintin": "2100:1650",
+   "cache": "4300:3500"
+  }
+ },
+ "cap": {
+  "groups": 61000,
+  "groups_mid": 38500
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/m5/atlas.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ },
+ "fusion": [
+  [
+   "trimdoor",
+   "paintin"
+  ],
+  [
+   "trim_b",
+   "cache"
+  ]
+ ]
+}

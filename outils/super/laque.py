@@ -8,7 +8,7 @@ def cn(n,q):
     n=n/(abs(n).sum(1)[:,None]+1e-15);x,y,z=n.T;b=z<0;sg=lambda v:np.where(v>=0,1.,-1.);x,y=np.where(b,(1-abs(y))*sg(x),x),np.where(b,(1-abs(x))*sg(y),y);f=lambda v:np.clip(np.round((v+1)/2*1023),0,1023).astype('u4');return (f(x)|f(y)<<10|(q&0xFFF00000)).astype('<u4')
 def main():
     n=sys.argv[1];W=sys.argv[-1]=='ecrit';D=np.memmap(Z.A[n],np.uint8,'r+' if W else 'r');t=S+'tmp_laq_'+n
-    st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json'}[n],encoding='utf8'))}
+    st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[n],encoding='utf8'))}
     for v,(a,*h) in Z.H.items():
         if a!=n:continue
         for q,x in zip(('hi','mid'),h):

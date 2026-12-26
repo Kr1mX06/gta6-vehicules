@@ -55,9 +55,9 @@ def tourne(P,N,s):P[s]=(P[s]-C)@R.T+C;N[s]=N[s]@R.T
 hab=(abs(q[:,0])<.7)&(abs(q[:,1]-.6)<.4);M[:]='badge@b.bodyshell';M[hab]='badge@b.interior';M[(abs(q[:,0])<.1)&(q[:,1]>1.8)]='badge@b.'+(J.get('capot','boot_mesh') or 'bodyshell');M[v]='badge@b.steeringwheel'
 s=np.unique(I[v]);P[s]+=AX*.002;tourne(P,N,s);b.update(pos=P.astype('f4'),nrm=N.astype('f4'));retag(b,M);np.savez(f'{B}/badge.npz',**b);print('ecussons',{t:int((M==t).sum()) for t in np.unique(M)})
 # --- habitacle
-d,I,P,N,M,m,ar=ouvre('trim_a');q=P[I].mean(1);k=ilots(d);src=np.array([x.split('@')[0] for x in M]);src=np.where(src=='noir',J.get('noir','noir'),src).astype('U12');bo=np.array([x.split('@')[1] for x in M]).astype(object);hab=np.isin(bo.astype(str),['b.interior','b.doorcard_dside_f','b.doorcard_pside_f'])&~np.isin(src,['black','accent'])
+d,I,P,N,M,m,ar=ouvre('trim_a');q=P[I].mean(1);k=ilots(d);src=np.array([x.split('@')[0] for x in M]);src=np.where(src=='noir',J.get('noir','noir'),src).astype('U12');bo=np.array([x.split('@')[1] for x in M]).astype(object);hab=np.isin(bo.astype(str),['b.interior','b.doorcard_dside_f','b.doorcard_pside_f','b.doorcard_dside_r','b.doorcard_pside_r'])&~np.isin(src,['black','accent'])
 lo=np.full((k.max()+1,3),9.);hi=-lo;np.minimum.at(lo,k,P);np.maximum.at(hi,k,P);h=(P-C)@AX;r=np.linalg.norm(P-C-h[:,None]*AX,axis=1);rx=np.zeros(k.max()+1);np.maximum.at(rx,k,r);hx=np.full(k.max()+1,-9.);np.maximum.at(hx,k,h);hn=-hx*0+9;np.minimum.at(hn,k,h)
-vol=(rx<.2)&(hx>-.06)&(hn>-.135)&(hx<.2);kt=k[I[:,0]];vt=vol[kt]&hab;bo[vt]='b.steeringwheel'
+vol=(rx<J.get('volant_r',.2))&(hx>-.06)&(hn>-J.get('volant_fond',.135))&(hx<.2);kt=k[I[:,0]];vt=vol[kt]&hab;bo[vt]='b.steeringwheel'
 Z=J['sieges'];ax=np.minimum(abs(lo[:,0]),abs(hi[:,0]));bx=np.maximum(abs(lo[:,0]),abs(hi[:,0]));se=((lo[:,0]*hi[:,0]>0)&(ax>Z['x'][0])&(bx<Z['x'][1])&(lo[:,1]>Z['y'][0])&(hi[:,1]<Z['y'][1])&(lo[:,2]>Z['z'][0])&(hi[:,2]<Z['z'][1]))[kt]&hab&~vt&~np.char.startswith(bo.astype(str),'b.doorcard')
 F=np.full(len(I),'',object);F[hab]='planche';porte=np.char.startswith(bo.astype(str),'b.doorcard');F[porte]='garniture'
 F[hab&~porte&((q[:,2]>J['plafond_z'])|((q[:,2]>J['montant'][0])&(abs(q[:,0])>J['montant'][1])))]='plafond';F[hab&~porte&(q[:,2]<J['sol_z'])&(abs(m[:,2])>.5)]='sol'
@@ -79,4 +79,4 @@ retag(d,M);np.savez(f'{B}/trimdoor.npz',**d)
 # --- feux de jour : os drlight
 d=dict(np.load(f'{B}/lamps.npz'));d['tags']=np.array([str(t).replace('b.headlight_l','b.drlight_lf').replace('b.headlight_r','b.drlight_rf') for t in d['tags']]);np.savez(f'{B}/lamps.npz',**d);print(d['tags'])
 # --- boitiers feux : os caisse (indice d'os des feux > 255 refuse par cet emplacement)
-d=dict(np.load(f'{B}/housing.npz'));d['tag'][:]=0;d['tags']=np.array(['housing@b.bodyshell']);np.savez(f'{B}/housing.npz',**d)
+d=dict(np.load(f'{B}/housing.npz'));b_=np.char.endswith(d['tags'].astype(str),'b.boot_mesh')[d['tag']];d['tag'][:]=b_;d['tags']=np.array(['housing@b.bodyshell']+['housing@b.boot_mesh']*bool(b_.any()));np.savez(f'{B}/housing.npz',**d)   # feux portes par hayon : suivent hayon

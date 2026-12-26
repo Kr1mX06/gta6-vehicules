@@ -138,7 +138,7 @@ for ob in [o for o in bpy.data.objects if o.type == "MESH"]:
     role = role_of(key)
     if role == "drop":
         continue
-    if role != "badge":
+    if role != "badge" or CM.get("badge_big"):
         me, mw = ob.data, np.array(M0 @ ob.matrix_world, np.float64)
         me.calc_loop_triangles()
         tl = np.empty(len(me.loop_triangles) * 3, np.int64); me.loop_triangles.foreach_get("loops", tl)
@@ -158,8 +158,9 @@ for ob in [o for o in bpy.data.objects if o.type == "MESH"]:
         uvl = bm.loops.layers.uv.active
         for f in bm.faces:
             BADGE.append(([tuple(l.vert.co) for l in f.loops], [tuple(l[uvl].uv) for l in f.loops] if uvl else [(0, 0)] * 3))
-        bm.free()
-        continue
+        if not CM.get("badge_big"):
+            bm.free()
+            continue    # else: loose pieces bigger than that (m) are bodywork that shares the badge material
     seen = set()
     for f in bm.faces:
         if f in seen:
@@ -191,7 +192,7 @@ for ob in [o for o in bpy.data.objects if o.type == "MESH"]:
                 continue
             tris = np.array([[tuple(v.co) for v in g.verts] for g in comp], np.float64)
             flat = tris.reshape(-1, 3)
-            if (flat.max(0) - flat.min(0)).max() < CM.get("min_size", {}).get(role, 0):
+            if (flat.max(0) - flat.min(0)).max() < (CM["badge_big"] if role == "badge" else CM.get("min_size", {}).get(role, 0)):
                 continue
             pieces.append({"obj": ob.name, "role": role, "tris": tris, "look": look_of(cls),
                            "lo": (box if role == "interior" else flat).min(0), "hi": (box if role == "interior" else flat).max(0),
@@ -232,11 +233,26 @@ if UNSEEN:
     tree = BVHTree.FromPolygons(q.reshape(-1, 3).tolist(), np.arange(len(q) * 3).reshape(-1, 3).tolist())
     under = [mathutils.Vector(e) for e in ((-2, -2.5, -2.5), (2, -2.5, -2.5), (-2, 2.5, -2.5), (2, 2.5, -2.5), (0, 0, -3), (0, 3, -2), (0, -3, -2))]
     hidden = kept_low = 0
+
+    def bay_seen(x):
+        """seen from above once the lid is off: a hit within 9 cm of the outermost skin is the lid itself"""
+        for v in ((0, 0.05, 1), (0.5, 0, 0.87), (-0.5, 0, 0.87), (0, 0.5, 0.87), (0, -0.4, 0.92)):
+            h = tree.ray_cast(mathutils.Vector(x) + mathutils.Vector(v) * 0.004, mathutils.Vector(v))[0]
+            if h is None:
+                return True
+            t = tree.ray_cast(mathutils.Vector((h.x, h.y, 5.0)), mathutils.Vector((0, 0, -1)))[0]
+            if t is None or h.z > t.z - 0.09:
+                return True
+        return False
     for pc in pieces:
         c = pc["tris"].mean(1)
         keep = np.ones(len(c), bool)
         for i, x in enumerate(np.round(c, 4).tolist()):
             if tuple(x) not in UNSEEN:
+                continue
+            if any((c[i] >= b[0]).all() and (c[i] <= b[1]).all() for b in CM.get("unseen_bay", [])) and bay_seen(c[i]):    # engine bay, lid open
+                continue
+            if any((c[i] >= b[0]).all() and (c[i] <= b[1]).all() for b in CM.get("unseen_keep", [])):    # behind the model's own plate: the game's plate may not cover it
                 continue
             p = mathutils.Vector(c[i])
             if pc["role"] != "interior" and any(tree.ray_cast(p + (e - p).normalized() * 0.002, (e - p).normalized())[0] is None for e in under):
@@ -270,15 +286,15 @@ def part_of(pc):
     m = P["mirror"]
     if one_side and ax1 > m["abs_x_min"] and within(c[1], m["centre_y"]) and within(c[2], m["centre_z"]):
         return "mirror_" + side
-    d = P["door"]
-    if (one_side and not any(s in pc["obj"] for s in d.get("not_objects", []))
+    for rear, d in ((False, P["door"]), (True, P.get("door_r"))):    # rear doors: map "door_r", same keys (four-door cars)
+      if d and (one_side and not any(s in pc["obj"] for s in d.get("not_objects", []))
             and ax0 >= d["abs_x"][0] and ax1 <= d["abs_x"][1]
             and (ax0 >= d["inner_x_or_long"][0] or hi[1] - lo[1] > d["inner_x_or_long"][1])
             and lo[1] >= d["y"][0] and hi[1] <= (d.get("y_card", d["y"][1]) if role == "interior" and hi[1] - lo[1] > 0.6 else d["y"][1]) and lo[2] >= d["z"][0] and hi[2] <= d["z"][1]):
-        return "door_" + side
-    for blo, bhi in d.get("boxes", []):    # door pieces the rule misses (roof part of a dihedral door), |x|
-        if one_side and ax0 >= blo[0] and ax1 <= bhi[0] and (lo[1:] >= blo[1:]).all() and (hi[1:] <= bhi[1:]).all():
-            return "door_" + side
+          return "door_" + "r_" * rear + side
+      for blo, bhi in (d or {}).get("boxes", []):    # door pieces the rule misses (roof part of a dihedral door), |x|
+          if one_side and ax0 >= blo[0] and ax1 <= bhi[0] and (lo[1:] >= blo[1:]).all() and (hi[1:] <= bhi[1:]).all():
+              return "door_" + "r_" * rear + side
     b = P["boot"]
     if max(abs(lo[0]), abs(hi[0])) <= b["abs_x_max"] and lo[1] >= b["y"][0] and hi[1] <= b["y"][1] and lo[2] >= b["z_min"]:
         return "boot"
@@ -294,8 +310,54 @@ if CM.get("interior_box"):    # trim pieces wholly in the cabin (buttons, vents,
     for pc in pieces:
         if pc["role"] == "black" and (pc["lo"] >= lo_).all() and (pc["hi"] <= hi_).all():
             pc["role"], pc["look"] = "interior", ("noir", None)
+for old, new, part, blo, bhi in CM.get("piece_roles", []):    # loose pieces wholly in a box change role and part (a decal cut into the bonnet is paint)
+    for pc in pieces:
+        if pc["role"] == old and (np.array(pc["lo"]) >= blo).all() and (np.array(pc["hi"]) <= bhi).all():
+            pc["role"], pc["fixed_part"] = new, part
+            pc["fine"] = pc.get("fine") or new == "chrome"    # emblems keep all their triangles
 for pc in pieces:
-    pc["part"] = part_of(pc)
+    pc["role"] = "black" if pc["role"] == "badge" else pc["role"]
+    pc["part"] = pc.get("fixed_part") or part_of(pc)
+# map "split_hidden": pieces seen from outside, shut, keep the budget of their slot (smooth panels); jambs, engine bay and boot trim
+# go to groups of their own ("paintin", "cache"), thinned apart (in game 2026-12-26: a hatchback's boot trim was torn shards)
+if CM.get("split_hidden"):
+    _q = np.concatenate([a for a, _ in SRC])
+    _t = BVHTree.FromPolygons(_q.reshape(-1, 3).tolist(), np.arange(len(_q) * 3).reshape(-1, 3).tolist())
+    _d = [mathutils.Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) for e in (0.05, 0.45, 0.95) for a in np.arange(8) * math.pi / 4 + e] + [mathutils.Vector((0, 0.02, 1)).normalized()]
+    _r = np.random.default_rng(0)
+    for pc in pieces:
+        if pc["role"] not in ("paint", "black", "chrome", "accent"):
+            continue
+        c_ = pc["tris"].mean(1)
+        ar_ = np.linalg.norm(np.cross(pc["tris"][:, 1] - pc["tris"][:, 0], pc["tris"][:, 2] - pc["tris"][:, 0]), axis=1) + 1e-12
+        k_ = _r.choice(len(c_), min(len(c_), 20), replace=False, p=ar_ / ar_.sum())
+        pc["out"] = float(np.mean([any(_t.ray_cast(mathutils.Vector(c_[i]) + v * 0.004, v)[0] is None for v in _d) for i in k_]))
+    # what hangs on the hatch lies against its skin; boot side trim beside it stays with the body
+    if P["boot"].get("lamps"):
+        skin = [pc["tris"].reshape(-1, 3) for pc in pieces if pc["part"] == "boot" and (pc["role"] == "glass" or pc["role"] == "paint" and pc["out"] > 0.3)]
+        from mathutils.kdtree import KDTree
+        _s = np.concatenate(skin); kd = KDTree(len(_s))
+        for i, x in enumerate(_s):
+            kd.insert(x, i)
+        kd.balance(); nb = 0
+        for pc in pieces:
+            if pc["part"] == "boot" and not pc.get("fixed_part") and pc["role"] in ("black", "chrome", "accent", "interior", "underside", "engine"):
+                x_ = np.unique(pc["tris"].reshape(-1, 3), axis=0); x_ = x_[:: max(1, len(x_) // 40)]
+                d_ = np.array([kd.find(x)[2] for x in x_])
+                if os.environ.get("BOOT_DEBUG"):
+                    print("BOOTPC", pc["role"], pc.get("finish"), len(pc["tris"]), "aire %.3f" % (np.linalg.norm(np.cross(pc["tris"][:, 1] - pc["tris"][:, 0], pc["tris"][:, 2] - pc["tris"][:, 0]), axis=1).sum() / 2), "out %.2f" % pc.get("out", 0), pc["tris"].reshape(-1, 3).min(0).round(2), pc["tris"].reshape(-1, 3).max(0).round(2), "f11 %.2f f16 %.2f f22 %.2f med %.3f" % ((d_ < .11).mean(), (d_ < .16).mean(), (d_ < .22).mean(), np.median(d_)))
+                e_ = np.ptp(pc["tris"].reshape(-1, 3), axis=0)
+                shelf = e_[2] < 0.06 and e_[1] > 0.08 and np.median(d_) > 0.05    # load cover, floor, sill plates
+                shelf = shelf or (e_[0] > 1.1 and e_[2] > 0.7 and np.median(d_) > 0.06)    # weather strip round the opening
+                shelf = shelf or abs(pc["tris"].reshape(-1, 3)[:, 0].mean()) > np.abs(_s[:, 0]).max() - 0.02    # beside the hatch
+                if pc.get("out", 0) < 0.3 and (shelf or np.mean(d_ < 0.22) < 0.93 or np.median(d_) > 0.16):
+                    pc["part"] = "body"; nb += 1
+                elif os.environ.get("BOOT_DEBUG"):
+                    print("RESTE", pc["role"], len(pc["tris"]), pc["tris"].reshape(-1, 3).min(0).round(2), pc["tris"].reshape(-1, 3).max(0).round(2), "med %.3f" % np.median(d_))
+        print("boot trim left on the body:", nb)
+        if os.environ.get("BOOT_DEBUG"):
+            sys.stdout.flush(); os._exit(0)
+    print("seen from outside:", {r_: (sum(pc.get("out", 0) > 0.3 for pc in pieces if pc["role"] == r_), sum(pc["role"] == r_ for pc in pieces)) for r_ in ("paint", "black")})
 
 # boot: only pieces near the hatch's top surface (the luggage tub under a glass hatch stays)
 cand = [pc for pc in pieces if pc["part"] == "boot" and not pc.get("named")]
@@ -325,8 +387,10 @@ def place(pc):
     """(group, finish, bone) of a piece, or None to drop it."""
     role, part, lo, hi = pc["role"], pc["part"], pc["lo"], pc["hi"]
     c = (lo + hi) / 2
+    if role == "drop":    # map "piece_roles"
+        return None
     if part.startswith(("door_", "mirror_")):
-        bone = ("door_%s_f" % DP(c[0])) if part.startswith("door_") else ("mirror_" + LR(c[0]))
+        bone = ("door_%s_%s" % (DP(c[0]), "r" if part.startswith("door_r_") else "f")) if part.startswith("door_") else ("mirror_" + LR(c[0]))
         if role == "paint":
             return "paintdoor", "paint", bone
         if role == "glass":
@@ -335,12 +399,16 @@ def place(pc):
             return ("glass", "glass", bone) if part.startswith("door_") else ("trimdoor", "chrome", bone)
         if role in ("lamp", "lens"):
             return "trimdoor", "chrome", bone
-        if role == "interior" and P["door"].get("card_bone"):    # door cards as the game does them: a cabin slot, the door card's bone
+        dk = "door_r" if part.startswith("door_r_") else "door"
+        if role == "interior" and P[dk].get("card_bone"):    # door cards as the game does them: a cabin slot, the door card's bone
             fin, slot = pc.get("look") or (None, None)
-            return slot or "int_a", fin or "int", P["door"]["card_bone"] % DP(c[0])
+            return slot or "int_a", fin or "int", P[dk]["card_bone"] % DP(c[0])
         return "trimdoor", role if role in TRIM else "black", bone
     if part in ("bonnet", "boot"):
         bone = part + "_mesh"
+        if part == "boot" and role in ("lens", "lamp") and P["boot"].get("lamps"):    # lamps on the hatch itself (map boot "lamps")
+            b = P["boot"]["lamps"][int(c[0] >= 0)] if isinstance(P["boot"]["lamps"], list) else "taillight_m%d" % (1 if c[0] < 0 else 2)
+            return ("lens_r", "lens", b + "_glass") if role == "lens" else ("lamps", "lamp", b) if pc["lit"] >= 0.4 else ("housing", "housing", bone)
         if role == "paint":
             return "paint", "paint", bone
         if role == "glass":
@@ -390,7 +458,7 @@ def place(pc):
 
 # a donor without a slot for a group takes it into the next one (tags keep each part on its own bone)
 FALLBACK = {"int_c": "int_a", "int_b": "int_a", "paintdoor": "paint", "trimdoor": "trim_b", "lens_f": "lens_r",
-            "lens_r": "lens_f", "trim_a": "trim_b"}
+            "lens_r": "lens_f", "trim_a": "trim_b", "paintin": "paint", "cache": "trim_b"}
 FALLBACK.update(CM.get("fallback", {}))    # a car's own choice of the slot that takes another group in
 parts = {}  # group -> tag -> list of triangle arrays (donor frame)
 # big smooth panels (map "fine": boxes of loose pieces, model frame) are not thinned with the rest of their group:
@@ -409,6 +477,8 @@ for pc in pieces:
     if pl is None:
         continue
     grp, finish, bone = pl
+    if CM.get("split_hidden") and pc.get("out", 1) <= 0.3:
+        grp = {"paint": "paintin", "paintdoor": "paintin", "trim_b": "cache"}.get(grp, grp)
     seen = set()
     while grp not in budgets and grp in FALLBACK and grp not in seen:
         seen.add(grp)

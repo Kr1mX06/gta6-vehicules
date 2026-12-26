@@ -51,6 +51,9 @@ def os_donneur():
     """os 'interior' ecrit autrement chez le donneur (reglages "os_interieur") : dernier geste, apres logos"""
     import numpy as np
     n=J.get('os_interieur')
+    for p in ([p for g in G for p in (W/g).glob('*.npz')] if J.get('os_noms') else []):   # "os_noms" {ancien:nouveau} : emplacement a indice d'os sur 1 octet (os_limite.py)
+        with np.load(p) as z:d=dict(z)
+        if 'tags' in d:d['tags']=np.array([(lambda t:t[0]+'@b.'+J['os_noms'].get(t[1],t[1]) if len(t)>1 else t[0])(str(x).split('@b.')) for x in d['tags']]);np.savez(p,**d)
     for p in ([p for g in G for p in (W/g).glob('*.npz')] if n else []):
         with np.load(p) as z:d=dict(z)
         if 'tags' in d and any(str(t).endswith('@b.interior') for t in d['tags']):d['tags']=np.char.replace(d['tags'].astype(str),'@b.interior','@b.'+n);np.savez(p,**d)

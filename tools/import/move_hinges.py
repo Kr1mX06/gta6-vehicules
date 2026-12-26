@@ -60,6 +60,7 @@ def main():
         print("bones whose inverse bind is not their world (left alone):", ", ".join(off))
 
     writes = []
+    loc = {}    # local translations as written so far: a moved bone may hang under another moved one (plate under the boot)
     for spec in sys.argv[4:]:
         name, xyz = spec.split("=")
         b = c.bone_by_name[name]
@@ -69,12 +70,12 @@ def main():
         new = np.array([old[k] if s == "-" else float(s) for k, s in enumerate(xyz.split(","))])
         d = new - old
         parent_R = world[b.parent][:3, :3] if b.parent >= 0 else np.eye(3)
-        t = np.array(b.translation) + parent_R.T @ d
+        t = loc[i] = loc.get(i, np.array(b.translation)) + parent_R.T @ d
         writes.append((bones_at + 0x50 * i + 0x10, struct.pack("<3f", *t)))
         R = world[i][:3, :3]
         for ch in c.bones:
             if ch.parent == i:
-                tc = np.array(ch.translation) - R.T @ d
+                tc = loc[ch.index] = loc.get(ch.index, np.array(ch.translation)) - R.T @ d
                 writes.append((bones_at + 0x50 * ch.index + 0x10, struct.pack("<3f", *tc)))
                 print(f"  child {ch.name}: kept in place")
         # physics: each fragment child is placed by its group's bone times its own transform (openrage

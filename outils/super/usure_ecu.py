@@ -1,11 +1,11 @@
 """usure_ecu.py <super|hyper|sport> [ecrit] : point d'usure des ecussons (id 120, canaux 29/30/31) = celui de la Divo, vu propre en jeu, au lieu d'un point tombe sur une salissure."""
 import sys,json,shutil,os,numpy as np;R='C:/ps5-autoloader/krims-menu/vimod/';sys.path.insert(0,R+'tools/research');import vehfmt as V
 S=R+'game/custom/super/';I8=R+'game/custom/i8v13/relu/hash_'
-A=dict(super=S+'tempesta/out/vehicles_cars_super.rpf',hyper=S+'zorrusso/out/vehicles_cars_c06c9f37.rpf',sport=R+'game/custom/i8v13/out/vehicles_cars_sport.rpf')
-H=dict(vitello=('super','cc782a6096986729','8a9521423a19b516'),tempesta=('super','0814dd16a74f787f','a0469e0509a41059'),furia=('super','eb5015bffbc30a47','b6cd93c60c0047b6'),emerus=('hyper','7164f988d9c2a34d','26b23cb7757c2446'),thrax=('hyper','db9f66b029a10184','d57d3daa22ca804b'),zorrusso=('hyper','028aedf71471c6fd','a55d73b74a79f41c'),italirsx=('sport','58ab37f8234ffabd','6acd047416ddfab2'),bmw=('sport','62367f8c81abab61','8301db4a578f18c5'),porsche=('sport','92058099bf07c8f0','cef88580b8f15c31'))
+A=dict([(EU:=(lambda v,e:(v,e['ARC'],e['FRAG'],e['MID']))(__import__('os').environ.get('EU','rs6'),dict(l.split('=',1) for l in open(S+__import__('os').environ.get('EU','rs6')+'/env').read().split('\n') if '=' in l)))][:0],super=S+'tempesta/out/vehicles_cars_super.rpf',hyper=S+'zorrusso/out/vehicles_cars_c06c9f37.rpf',sport=R+'game/custom/i8v13/out/vehicles_cars_sport.rpf',europe=S+EU[0]+'/out/'+EU[1]+'.rpf')
+H=dict(vitello=('super','cc782a6096986729','8a9521423a19b516'),tempesta=('super','0814dd16a74f787f','a0469e0509a41059'),furia=('super','eb5015bffbc30a47','b6cd93c60c0047b6'),emerus=('hyper','7164f988d9c2a34d','26b23cb7757c2446'),thrax=('hyper','db9f66b029a10184','d57d3daa22ca804b'),zorrusso=('hyper','028aedf71471c6fd','a55d73b74a79f41c'),italirsx=('sport','58ab37f8234ffabd','6acd047416ddfab2'),bmw=('sport','62367f8c81abab61','8301db4a578f18c5'),porsche=('sport','92058099bf07c8f0','cef88580b8f15c31'),**{EU[0]:('europe',EU[2],EU[3])})
 B={29:(207,6,54,18),30:(235,254,121,20),31:(6,25,253,23)}
 n=sys.argv[1];F=A[n];W=sys.argv[2:]==['ecrit'];D=np.memmap(F,np.uint8,'r+' if W else 'r')
-starts={r['hash'][2:].lower():r['start'] for r in json.load(open(sys.argv[3] if len(sys.argv)>3 else {'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json'}[n],encoding='utf8'))}
+starts={r['hash'][2:].lower():r['start'] for r in json.load(open(sys.argv[3] if len(sys.argv)>3 else {'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[n],encoding='utf8'))}
 for v,(a,*h) in H.items():
     if a!=n:continue
     for q,x in zip(('hi','mid'),h):

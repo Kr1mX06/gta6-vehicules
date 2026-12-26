@@ -5,7 +5,7 @@ src=open(R+'game/custom/super/usure_ecu.py',encoding='utf8').read().split('\n');
 for l in src:
     if l.startswith(('A=dict','H=dict')):exec(l)
 n=sys.argv[1];W=sys.argv[2:]==['ecrit'];D=np.memmap(A[n],np.uint8,'r+' if W else 'r')
-st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json'}[n],encoding='utf8'))}
+st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[n],encoding='utf8'))}
 t=S+'tmp_drapeau_'+n;tot=0
 for v,(a,*h) in H.items():
     if a!=n:continue

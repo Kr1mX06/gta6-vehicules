@@ -1,0 +1,159 @@
+{
+ "volant_centre": [
+  -0.4093,
+  0.2935,
+  0.383
+ ],
+ "volant_normale": [
+  0,
+  -0.934,
+  0.358
+ ],
+ "volant_angle_os": 25.0,
+ "sieges": {
+  "x": [
+   0.05,
+   0.82
+  ],
+  "y": [
+   -1.5,
+   0.32
+  ],
+  "z": [
+   -0.4,
+   0.8
+  ]
+ },
+ "plafond_z": 0.73,
+ "montant": [
+  0.5,
+  0.56
+ ],
+ "sol_z": -0.24,
+ "retro_int": [
+  [
+   -0.2,
+   0.03,
+   0.55
+  ],
+  [
+   0.2,
+   0.47,
+   0.88
+  ]
+ ],
+ "profil": "m5",
+ "capot": "bonnet_mesh",
+ "ecusson": 0,
+ "conducteur": [
+  -0.045,
+  -0.085,
+  -0.025
+ ],
+ "verre": {
+  "hi": 2288,
+  "mid": 1596
+ },
+ "repartition": {
+  "groups": [
+   [
+    "trim_a",
+    "hab_a",
+    16900,
+    19300,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    13700,
+    13300,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ]
+  ],
+  "groups_mid": [
+   [
+    "trim_a",
+    "hab_a",
+    9300,
+    9900,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    7500,
+    6700,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ]
+  ]
+ },
+ "places": {
+  "groups": {
+   "trim_a": [
+    33000,
+    29800
+   ]
+  },
+  "groups_mid": {
+   "trim_a": [
+    22800,
+    18600
+   ]
+  }
+ },
+ "base": "game/donor/vehicles_cars_sedan/vehicles_cars_sedan.rpf",
+ "couleur": {
+  "hi": "1.3",
+  "mid": "1.3",
+  "taille": [
+   512,
+   512
+  ],
+  "texture": "0",
+  "tmax": 0.2
+ },
+ "os_noms": {
+  "drlight_lf": "headlight_l",
+  "drlight_rf": "headlight_r"
+ },
+ "volant_haut": 0.032,
+ "volant_r": 0.216,
+ "volant_fond": 0.1
+}

@@ -35,7 +35,7 @@ def grain(P,N,T,r):
 DEHORS={'bmw':7}   # 105 absent de la Coquette d'origine : prenait la teinte de la carrosserie
 def main():
     n=sys.argv[1];W=sys.argv[2:]==['ecrit'];D=np.memmap(A[n],np.uint8,'r+' if W else 'r')
-    st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json'}[n],encoding='utf8'))};t=S+'tmp_mat_'+n
+    st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[n],encoding='utf8'))};t=S+'tmp_mat_'+n
     for v,(a,*h) in H.items():
         if a!=n:continue
         for q,x in zip(('hi','mid'),h):

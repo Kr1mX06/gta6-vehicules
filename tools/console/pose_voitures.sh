@@ -30,7 +30,7 @@ index_() { # + ou -, archive, taille
 case "$1" in
 pose)
   FIN=$(( $(date +%s) + $2*3600 )); shift 2; H=$(date +%d%H%M); [ $# -gt 0 ] || { echo "aucune archive"; exit 1; }
-  for p in "$@"; do n=${p%%=*}; f=${p#*=}; [[ $n =~ ^(super|hyper|sport|tex|jantes)$ ]] && [ -s "$f" ] || { echo "argument inattendu : $p"; exit 1; }; done
+  for p in "$@"; do n=${p%%=*}; f=${p#*=}; [[ $n =~ ^(super|hyper|sport|sedan|compact|coupe|suv|tex|jantes)$ ]] && [ -s "$f" ] || { echo "argument inattendu : $p"; exit 1; }; done
   attend
   for p in "$@"; do n=${p%%=*}; f=${p#*=}; t=$(taille $(rp $n)); [ -z "$t" ] || [ "$t" = $(stat -c %s "$f") ] || { echo "$n : taille differente de la console ($t)"; exit 1; }; done
   for p in "$@"; do n=${p%%=*}; f=${p#*=}; envoie "$f" $D/${n}_neuf.rpf $(s "$f"); done
@@ -41,11 +41,11 @@ pose)
     echo "$n en place"; done
   echo "$(date +%T) POSE OK";;
 retire)
-  n=$2; [[ $n =~ ^(super|hyper|sport|tex|jantes)$ ]] || { echo "retire super|hyper|sport"; exit 1; }; R=$(rp $n)
+  n=$2; [[ $n =~ ^(super|hyper|sport|sedan|compact|coupe|suv|tex|jantes)$ ]] || { echo "retire super|hyper|sport"; exit 1; }; R=$(rp $n)
   ferme || { echo "GTA pas ferme"; exit 1; }
   O=$(curl_ -m 10 "$U$D/" | tr -d '\r' | awk '{print $NF}' | grep "^${n}_avant_" | sort | tail -1); K=$D/${n}_retiree_$(date +%d%H%M).rpf
   if [ -n "$O" ]; then mv_ $R $K && mv_ $D/$O $R && echo "RETIRE OK, remis $O" || echo "ECHEC, voir listes"
-  elif [ $n = hyper ] || [ $n = jantes ]; then index_ - $n && mv_ $R $K && echo "RETIRE OK" || echo "ECHEC, voir listes"; else echo "pas de version d'avant"; fi;;
+  elif [[ $n =~ ^(hyper|jantes|sedan|compact|coupe|suv)$ ]]; then index_ - $n && mv_ $R $K && echo "RETIRE OK" || echo "ECHEC, voir listes"; else echo "pas de version d'avant"; fi;;
 *) sed -n 2,4p "$0"; exit 1;;
 esac
 for d in $B/$X $B/data/ttdb/vehicles $D; do echo "[$d]"; curl_ -m 10 "$U$d/"; done

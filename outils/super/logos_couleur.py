@@ -17,7 +17,7 @@ for a in A:   # dos de plaque sans dessin (uv reduites a un point) : ote, sinon 
 UNI=[a for a in A if a['im'] in K.get('accent',[])];AX=[float(x) for x in emblemes.env(v)['ESSIEUX'].split(',')]
 def garde(a):
     c=a['c'];r=min(np.hypot(c[1]-y,c[2]-AX[2]) for y in AX[:2])
-    return a['im'] is not None and a['im'] not in K.get('sans',[]) and a['aire']>1.5e-5 and not(abs(c[0])>.7 and r<.33) and not any(np.linalg.norm(c-s[:3])<s[3] for s in K.get('sauf',[])) and not (len(a['P'])<=4 and a['t']<.026)   # etriers et moyeux : roues du jeu
+    return a['im'] is not None and a['im'] not in K.get('sans',[]) and a['aire']>1.5e-5 and a['t']<=K.get('tmax',9) and not(abs(c[0])>.7 and r<.33) and not any(np.linalg.norm(c-s[:3])<s[3] for s in K.get('sauf',[])) and not (len(a['P'])<=4 and a['t']<.026)   # etriers et moyeux : roues du jeu
 A=[a for a in A if garde(a)];ims=sorted({a['im'] for a in A})
 # --- images : lettres sombres seules -> argent, relief grave eclaire dans le dessin
 RGB={};alpha={}

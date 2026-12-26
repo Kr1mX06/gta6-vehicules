@@ -11,7 +11,7 @@ def sommets(p,f,ang=38):   # normales : coupe aux aretes vives
             if key not in O:O[key]=len(PP);PP.append(p[x]);NN.append(m)
             F[i,s]=O[key]
     return np.array(PP),np.array(NN),F
-RL=dict(porsche=.05,bmw=.056,sf90=.05,huracan=.062,senna=.036,pagani=.031,aventador=.055,f8=.058,divo=.05)[v]   # rayon disque logo (matiere 252, image plane dans TEXCOORD_2 comme jantes du jeu)
+RL=dict(porsche=.05,bmw=.056,sf90=.05,huracan=.062,senna=.036,pagani=.031,aventador=.055,f8=.058,divo=.05,rs6=.055,m5=.052)[v]   # rayon disque logo (matiere 252, image plane dans TEXCOORD_2 comme jantes du jeu)
 def premier(f,*a):
     x=f.reshape(-1);_,i=np.unique(x,return_index=True);o=np.unique(x)[np.argsort(i)];r=np.empty(x.max()+1,int);r[o]=np.arange(len(o));return r[f],*[z[o] for z in a]
 def paquets(I,Q):
@@ -29,7 +29,7 @@ def poids(P,Pd,Jd,Wd,nm):
     lv=np.nonzero((r>.443)&(P[:,0]<-.176))[0];g=np.nonzero((np.hypot(Pd[:,1],Pd[:,2])>.443)&(Pd[:,0]<-.17))[0]
     for a in lv:D[a]=Dd[g[((Pd[g]-P[a])**2).sum(1).argmin()]]   # bord exterieur : deformation comme l'origine
     o=np.argsort(-D,1)[:,:4];w=np.take_along_axis(D,o,1);w/=w.sum(1)[:,None];o[w==0]=0;return o,w
-for niv in('_hi','_mid',''):
+for niv in os.environ.get('NIV','_hi,_mid,').split(','):
     n=stem+niv;src=A+'niv/'+n;h=f'{hash64(n):016x}'
     if not glob.glob(src+'/**/*.gltf',recursive=True):subprocess.run(['cmd','/c',r'bin\openrage-wsl.cmd','rpf9','export',A+'vehicles_wheels.rpf','--out',src,'--kind','drawable','--under',f'vehicles_wheels.rpf/hash_{h}.drawable','--exe','game/eboot.self.bin'],capture_output=True)
     f,g,buf=charge(src);pr=g['meshes'][0]['primitives'][0];at=pr['attributes'];d={k:acc(g,buf,i)[0].astype(float) for k,i in at.items()};Nd=len(d['POSITION']);Td=g['accessors'][pr['indices']]['count']//3
@@ -38,6 +38,18 @@ for niv in('_hi','_mid',''):
         o=J+f'niv/{v}{niv}.npz';r=subprocess.run([__import__('os').path.expanduser('~/scoop/apps/blender/current/blender.exe'),'-b','--factory-startup','--disable-autoexec','-P',J+'allege.py','--',J+f'net/{v}_{b}.npz',o,str(cible)],capture_output=True,text=True).stdout;q=np.load(o);P,N,F=sommets(q['pos'],q['idx'])
         if len(P)<=Nd and len(F)<=Td:break
         cible=int(min(cible,len(F))*min(.97,Nd/len(P)))
+        essai=globals().get('essai',0)+1
+        if essai>8 and not niv:   # niveau lointain : plancher de reduction atteint -> normales douces puis petits morceaux enleves (26/12, jante 007)
+            f_=q['idx'];p_=q['pos'];_,jj=np.unique(p_.round(4),axis=0,return_inverse=True);jj=jj.ravel();r_=np.arange(jj.max()+1)
+            while True:
+                m_=r_[jj[f_]].min(1);z_=r_.copy();[np.minimum.at(z_,jj[f_][:,k],m_) for k in range(3)];z_=z_[z_]
+                if (z_==r_).all():break
+                r_=z_
+            il=r_[jj[f_[:,0]]];ai=np.linalg.norm(np.cross(p_[f_[:,1]]-p_[f_[:,0]],p_[f_[:,2]]-p_[f_[:,0]]),axis=1);A_=np.bincount(il,ai);ordre=np.argsort(-A_);garde=[]
+            for w in ordre[A_[ordre]>0]:
+                P2,N2,F2=sommets(p_,f_[np.isin(il,garde+[w])],80)
+                if len(P2)<=Nd and len(F2)<=Td:garde.append(w)
+            P,N,F=sommets(p_,f_[np.isin(il,garde)],80);print('niveau lointain : morceaux gardes',len(garde),'aire %.0f%%'%(100*A_[garde].sum()/A_.sum()),end=' ');break
     P=P*[-1,1,1];N=N*[-1,1,1];F=F[:,::-1];F=F[paquets(F,P[F].mean(1))]
     na=np.linspace(0,2*np.pi,ns,endpoint=False);S0=np.load(J+f'net/{v}_{b}.npz')['pos'].reshape(-1,3);xl=-float(S0[np.hypot(S0[:,1],S0[:,2])<RL*1.02,0].max())-.003;o0=len(P);D=np.r_[[[xl,0,0]],np.c_[np.full(ns,xl),RL*np.cos(na),RL*np.sin(na)]];Fl=np.array([[o0,o0+1+(i+1)%ns,o0+1+i] for i in range(ns)])
     P=np.r_[P,D];N=np.r_[N,np.tile([-1.,0,0],(ns+1,1))];lg=np.arange(len(P))>=o0;Fl=Fl if np.cross(P[Fl[0,1]]-P[Fl[0,0]],P[Fl[0,2]]-P[Fl[0,0]])[0]<0 else Fl[:,::-1];F=np.r_[F,Fl]

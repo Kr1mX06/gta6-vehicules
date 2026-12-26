@@ -2,7 +2,7 @@
 import sys,os,shutil,subprocess,json;sys.argv=[sys.argv[0],sys.argv[1]]
 R='C:/ps5-autoloader/krims-menu/vimod/';S=R+'game/custom/super/';s=open(S+'usure_ecu.py',encoding='utf8').read();ns={};exec(s[:s.index("n=sys.argv[1]")],ns);H,A=ns['H'],ns['A'];V=ns['V'];n=sys.argv[1]
 P=dict(vitello='0,-2.18,0.02',furia='0,-2.02,0.186',thrax='0,-2.11,0.315',zorrusso='0,-1.99,-0.115',italirsx='0,-2.12,0.025')
-st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json'}[n],encoding='utf8'))}
+st={r['hash'][2:].lower():r['start'] for r in json.load(open({'super':S+'tempesta/liste.json','hyper':S+'zorrusso/liste.json','sport':S+'italirsx/liste.json','europe':S+__import__('os').environ.get('EU','rs6')+'/liste.json'}[n],encoding='utf8'))}
 for v,p in P.items():
     a,*h=H[v]
     if a!=n:continue
