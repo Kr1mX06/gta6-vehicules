@@ -1,0 +1,329 @@
+{
+ "volant_centre": [
+  -0.389,
+  0.543,
+  0.436
+ ],
+ "volant_angle_os": 12.0,
+ "sieges": {
+  "x": [
+   0.1,
+   0.72
+  ],
+  "y": [
+   -0.42,
+   0.7
+  ],
+  "z": [
+   -0.22,
+   0.78
+  ]
+ },
+ "plafond_z": 0.72,
+ "montant": [
+  0.55,
+  0.5
+ ],
+ "sol_z": -0.1,
+ "retro_int": [
+  [
+   -0.14,
+   0.4,
+   0.66
+  ],
+  [
+   0.14,
+   0.6,
+   0.8
+  ]
+ ],
+ "profil": "thrax",
+ "capot": "boot_mesh",
+ "ecusson": 0,
+ "noir": "cuir",
+ "os_interieur": "Interior",
+ "conducteur": [
+  0,
+  0.06,
+  0.01
+ ],
+ "verre": {
+  "hi": 2324,
+  "mid": 1692
+ },
+ "base": "game/custom/super/emerus/out/vehicles_cars_c06c9f37.rpf",
+ "repartition": {
+  "groups": [
+   [
+    "trim_a",
+    "hab_a",
+    5200,
+    6700,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "volant",
+     "coussin",
+     "metal",
+     "ecran"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    5200,
+    6300,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "plafond",
+     "sol",
+     "ecran"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_c",
+    4600,
+    5250,
+    [
+     "tout"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "black",
+     "accent"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_d",
+    4500,
+    5800,
+    [
+     "interior"
+    ],
+    [
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    6500,
+    7600,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ],
+  "groups_mid": [
+   [
+    "trim_a",
+    "hab_a",
+    3420,
+    4250,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "volant",
+     "coussin",
+     "metal",
+     "ecran"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    3180,
+    3450,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "plafond",
+     "sol",
+     "ecran"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_c",
+    2600,
+    2560,
+    [
+     "tout"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "black",
+     "accent"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_d",
+    2830,
+    3260,
+    [
+     "interior"
+    ],
+    [
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    2400,
+    2900,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ]
+ },
+ "places": {
+  "groups": {
+   "trim_a": [
+    28802,
+    27586
+   ],
+   "trim_b": [
+    39513,
+    45997
+   ]
+  },
+  "groups_mid": {
+   "trim_a": [
+    17030,
+    13593
+   ],
+   "trim_b": [
+    26074,
+    26494
+   ]
+  }
+ },
+ "relief": [
+  {
+   "centre": [
+    0,
+    2.229,
+    0.164
+   ],
+   "rayon": 0.08,
+   "uv": [
+    0.265,
+    0.61,
+    1,
+    0.998
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0014,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    -0.389,
+    0.543,
+    0.436
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.005,
+    0.12,
+    0.38,
+    0.375
+   ],
+   "vers": "hab_a",
+   "os": "steeringwheel",
+   "h": 0.0006
+  },
+  {
+   "centre": [
+    -0.76,
+    -0.504,
+    0.634
+   ],
+   "rayon": 0.1,
+   "mat": "chrome",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.76,
+    -0.504,
+    0.634
+   ],
+   "rayon": 0.1,
+   "mat": "chrome",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    -0.968,
+    0.786,
+    -0.035
+   ],
+   "rayon": 0.25,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.97,
+    0.797,
+    -0.041
+   ],
+   "rayon": 0.25,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  }
+ ],
+ "volant_axe": [
+  -0.3908,
+  0.5568,
+  0.4472
+ ],
+ "couleur": {
+  "hi": "1.3",
+  "mid": "1.3",
+  "avec": "housing",
+  "taille": [
+   512,
+   512
+  ],
+  "texture": "591"
+ }
+}

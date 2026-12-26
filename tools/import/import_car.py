@@ -116,7 +116,7 @@ def openrage(*args, quiet=False, tool_env=None):
         cmd = ["docker", "run", "--rm", *extra, "-v", f"{ROOT}:/work", "-w", "/work", DOCKER_IMAGE,
                "bin/openrage-cli", *args]
         cwd, env = ROOT, dict(os.environ, MSYS_NO_PATHCONV="1")
-    r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, errors="replace")
     out = (r.stdout + r.stderr).strip().splitlines()
     shown = [line for line in out if "names_cache" not in line and not line.startswith(("writing ", "planning ", "comparing "))
              and "fits in place" not in line]
@@ -531,10 +531,13 @@ def build_model(prof, src, map_path, name):
 
 def raw_export(archive, frag, dest):
     """The fragment's raw sections and fragment print (VIMOD_RAW, openrage patch 0003)."""
-    shutil.rmtree(dest, ignore_errors=True)
-    openrage("rpf9", "export", rel(archive), "--out", rel(dest), "--kind", "fragment", "--under",
-             f"{Path(archive).name}/{frag}.fragment", "--exe", rel(EXE), quiet=True, tool_env={"VIMOD_RAW": "1"})
-    return dest
+    for _ in range(3):      # VIMOD_RAW got lost once on the way to WSL (2026-12-25): a plain export, no sections
+        shutil.rmtree(dest, ignore_errors=True)
+        openrage("rpf9", "export", rel(archive), "--out", rel(dest), "--kind", "fragment", "--under",
+                 f"{Path(archive).name}/{frag}.fragment", "--exe", rel(EXE), quiet=True, tool_env={"VIMOD_RAW": "1"})
+        if any(Path(dest).rglob("*.virtual")):
+            return dest
+    raise RuntimeError(f"no raw sections exported: {frag}")
 
 
 def row_start(archive, frag):

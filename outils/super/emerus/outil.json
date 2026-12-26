@@ -1,0 +1,45 @@
+{
+ "carte": "senna",
+ "coupes": {
+  "groups": {
+   "paint": "12000:14500",
+   "paintdoor": "8000:11500",
+   "trim_a": "61500:62800",
+   "trim_b": "48500:54500",
+   "trimdoor": "8650:8300",
+   "glass": "800:850",
+   "lamps": "254:216",
+   "lens_f": "493:670",
+   "lens_r": "1497:1486",
+   "housing": "1470:1360",
+   "badge": "1270:1031"
+  },
+  "groups_mid": {
+   "paint": "7600:9500",
+   "paintdoor": "5200:6800",
+   "trim_a": "36500:33800",
+   "trim_b": "33500:30500",
+   "trimdoor": "5050:4350",
+   "glass": "800:850",
+   "lamps": "246:208",
+   "lens_f": "222:266",
+   "lens_r": "744:721",
+   "housing": "1185:1074",
+   "badge": "901:630"
+  }
+ },
+ "cap": {
+  "groups": 64500,
+  "groups_mid": 38500
+ },
+ "fusion": [
+  [
+   "paint",
+   "trim_c"
+  ]
+ ],
+ "images": {
+  "ECUSSON": "game/custom/super/emerus/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ }
+}

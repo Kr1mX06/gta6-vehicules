@@ -9,7 +9,7 @@
 - far level (1): the donor's own glass goes back on its window bones, as its damage zones say;
 - black trim of the body and doors: the look of the donor's windscreen header instead of its underbody;
 - windows other than the windscreen: a darker spot of the glass texture (alpha about 200 of 255);
-- rear lamp glass (tint 14, red): every triangle becomes a point. It lies on the chrome housing (mostly under
+- (off since 2026-12-25) rear lamp glass (tint 14, red): every triangle becomes a point. It lies on the chrome housing (mostly under
   2 mm) and cuts through it: jagged red, then grey, shards in game; the housing alone is clean;
 - badge: the roundel's UVs spread over the whole emblem texture (logo_759.png)."""
 import sys
@@ -82,7 +82,7 @@ for m in car.models:
             continue
         if (m.index, g.index) in ((0, 1), (1, 1)):
             look = lit(g, 24)[:, 3]
-            s = look == np.bincount(look).argmax()         # hi 6, mid another underbody look
+            s = look == np.bincount(look, weights=g.elements(24)[:, 3] != 172).argmax()   # 172 = door cards, not black trim         # hi 6, mid another underbody look
             print(nom, 'matieres', np.unique(look, return_counts=True))
             for c in (24, 25, 28, 29, 30, 31):
                 assert g.channels[c].code == src.channels[c].code, (nom, c)
@@ -100,7 +100,7 @@ for m in car.models:
             uv[s] = TEINTE
             put(g, 28, a)
             print(nom, "verre", {k: int((b == k).sum()) for k in np.unique(b)}, "teintes", int(s.sum()))
-        if g.shader_hash == FEU:
+        if False and g.shader_hash == FEU:   # 2026-12-25 : vitres gardees (5-20 mm de jeu mesures), catadioptres bas decolles dans groups/lens_r
             pm = car.palette_map(m)
             b = np.array([car.bones[int(pm(int(x) & 0xFFF))].name for x in g.joints(20)[:, 0]])
             red = lit(g, 25)[:, 0] == 14

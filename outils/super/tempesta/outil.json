@@ -1,0 +1,45 @@
+{
+ "carte": "huracan",
+ "coupes": {
+  "groups": {
+   "paint": "19400:29000",
+   "paintdoor": "2600:2350",
+   "trim_a": "45000:42000",
+   "trim_b": "25000:23200",
+   "trimdoor": "7300:5900",
+   "glass": "2700:3300",
+   "lamps": "950:930",
+   "lens_f": "760:700",
+   "lens_r": "2020:1940",
+   "housing": "2850:2800",
+   "badge": "900:1000"
+  },
+  "groups_mid": {
+   "paint": "13500:17500",
+   "paintdoor": "880:570",
+   "trim_a": "24000:21000",
+   "trim_b": "15000:12500",
+   "trimdoor": "5000:4050",
+   "glass": "1800:2150",
+   "lamps": "820:800",
+   "lens_f": "270:215",
+   "lens_r": "950:870",
+   "housing": "1750:1430",
+   "badge": "900:1000"
+  }
+ },
+ "cap": {
+  "groups": 45000,
+  "groups_mid": 24000
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/tempesta/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ },
+ "fusion": [
+  [
+   "paint",
+   "trimdoor"
+  ]
+ ]
+}

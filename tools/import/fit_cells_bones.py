@@ -12,7 +12,7 @@ import numpy as np
 import fit_cells as F
 from fit_cells import vehfmt
 
-BODY = {"bodyshell", "chassis", "interior"}
+BODY = {"bodyshell", "chassis", "interior", "Interior"}
 PROCHE = {"mirrorglass_l": "mirror_l", "mirrorglass_r": "mirror_r"}
 
 
@@ -66,6 +66,26 @@ def main():
     with open(archive, "rb") as f:
         f.seek(start + 0x10)
         assert f.read(len(built.v)) == built.v, "archive and export differ"
+    loin = collections.Counter()      # moving part that sticks out of its own cage -> bone form (see fit_cells.py)
+    for m in built.models:
+        if m.level:
+            continue
+        for g in m.geometries:
+            if 33 not in g.channels or g.channels[33].size != 8 or g.count < 10:
+                continue
+            b = F.bones(g, built, m)
+            if b is None:
+                continue
+            P = g.positions()
+            for x in np.unique(b):
+                n = PROCHE.get(built.bone_name(int(x)), built.bone_name(int(x)))
+                ks = [k for k in use[n] if k in cells]
+                if n in BODY or n in rigid or not ks:
+                    continue
+                best = np.min([F.place(P[b == x], cells[k])[1] for k in ks], 0)
+                loin[n] = max(loin[n], best.max())
+    hors = {n for n, o in loin.items() if o > 0.03}
+    print("moving parts off their cage:", {n: round(float(o), 3) for n, o in loin.items()}, "-> bone form:", sorted(hors))
     phys = start + 0x10 + len(built.v)
     with open(archive, "rb" if dry else "r+b") as f:
         for m in built.models:
@@ -77,11 +97,14 @@ def main():
                 b = F.bones(g, built, m)
                 if b is None:
                     b = np.full(g.count, built.bone_by_name["chassis"].index)
+                    for k in g.meshlets:      # one-bone slot: its bone is in the meshlets (Porsche crest on the lid)
+                        if k.bone_word not in (None, 0xFFFF):
+                            b[k.vertices] = k.bone_word
                 P, old, out = g.positions(), g.ch33(), np.zeros((g.count, 4), np.int64)
                 for x in np.unique(b):
                     s, n = np.flatnonzero(b == x), PROCHE.get(built.bone_name(int(x)), built.bone_name(int(x)))
                     ks = list(range(30)) if n in BODY else [k for k in use[n] if k in cells]
-                    if n in rigid or not ks or (g.shader_hash == F.GLASS and n.startswith("door")):   # see fit_cells.py
+                    if n in rigid or n in hors or not ks or (g.shader_hash == F.GLASS and n.startswith("door")):   # see fit_cells.py
                         out[s, 0] = 0x8000 | int(x)
                         out[s, 1:] = np.clip(np.rint(P[s] * 8192 + 32768), 0, 65535)
                         print(f"  M{m.index}g{g.index} {n}: {len(s)} bone form")

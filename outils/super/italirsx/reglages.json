@@ -1,0 +1,346 @@
+{
+ "volant_centre": [
+  -0.3433,
+  0.5031,
+  0.3546
+ ],
+ "volant_normale": [
+  0,
+  -0.96,
+  0.28
+ ],
+ "volant_angle_os": 12.0,
+ "sieges": {
+  "x": [
+   0.05,
+   0.66
+  ],
+  "y": [
+   -0.47,
+   0.62
+  ],
+  "z": [
+   -0.26,
+   0.76
+  ]
+ },
+ "plafond_z": 0.7116,
+ "montant": [
+  0.55,
+  0.5
+ ],
+ "sol_z": -0.1384,
+ "retro_int": [
+  [
+   -0.16,
+   0.4542,
+   0.5416
+  ],
+  [
+   0.16,
+   0.7538,
+   0.7616
+  ]
+ ],
+ "profil": "italirsx",
+ "capot": "boot_mesh",
+ "ecusson": 0,
+ "conducteur": [
+  0.024,
+  -0.05,
+  -0.025
+ ],
+ "verre": {
+  "hi": 2656,
+  "mid": 2208
+ },
+ "repartition": {
+  "groups": [
+   [
+    "trim_a",
+    "hab_a",
+    9750,
+    9200,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    11740,
+    11930,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    5800,
+    6460,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ],
+  "groups_mid": [
+   [
+    "trim_a",
+    "hab_a",
+    5150,
+    4500,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    6390,
+    5820,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    4220,
+    4140,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ]
+ },
+ "places": {
+  "groups": {
+   "trim_a": [
+    38887,
+    36069
+   ],
+   "trim_b": [
+    25011,
+    27426
+   ]
+  },
+  "groups_mid": {
+   "trim_a": [
+    20909,
+    16518
+   ],
+   "trim_b": [
+    17858,
+    17584
+   ]
+  }
+ },
+ "relief": [
+  {
+   "centre": [
+    -0.9365,
+    0.988,
+    0.3271
+   ],
+   "rayon": 0.09,
+   "uv": [
+    0.05,
+    0.41,
+    0.39,
+    0.88
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0.9365,
+    0.988,
+    0.3271
+   ],
+   "rayon": 0.09,
+   "uv": [
+    0.05,
+    0.41,
+    0.39,
+    0.88
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0,
+    2.4411,
+    0.1346
+   ],
+   "rayon": 0.06,
+   "uv": [
+    0.62,
+    0.33,
+    0.98,
+    0.98
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0,
+    -1.9681,
+    0.5261
+   ],
+   "rayon": 0.14,
+   "uv": [
+    0,
+    0.0,
+    1,
+    0.17
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0009
+  },
+  {
+   "centre": [
+    -0.837,
+    0.4322,
+    -0.1104
+   ],
+   "rayon": 0.1,
+   "uv": [
+    0,
+    0,
+    1,
+    0.17
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0007
+  },
+  {
+   "centre": [
+    0.837,
+    0.4322,
+    -0.1104
+   ],
+   "rayon": 0.1,
+   "uv": [
+    0,
+    0,
+    1,
+    0.17
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0007
+  },
+  {
+   "centre": [
+    -0.343,
+    0.4907,
+    0.3576
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.0,
+    0.16,
+    0.45,
+    0.44
+   ],
+   "vers": "hab_a",
+   "os": "steeringwheel",
+   "h": 0.0008,
+   "plaque": 0.0004
+  }
+ ],
+ "base": "game/custom/porsche/out/pose/vehicles_cars_sport.rpf",
+ "noir": "cuir",
+ "couleur": {
+  "hi": "2.2",
+  "mid": "2.2",
+  "taille": [
+   512,
+   512
+  ],
+  "texture": "180",
+  "sans": [
+   27
+  ],
+  "avec": "housing",
+  "grave": [
+   [
+    0,
+    [
+     0,
+     0.845,
+     1,
+     0.985
+    ]
+   ],
+   [
+    0,
+    [
+     0.49,
+     0.61,
+     0.99,
+     0.7
+    ],
+    "copie"
+   ],
+   [
+    0,
+    [
+     0.49,
+     0.73,
+     0.99,
+     0.82
+    ],
+    "copie"
+   ]
+  ]
+ }
+}

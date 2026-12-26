@@ -50,8 +50,8 @@ for a in sys.argv[6:]:
         # tag=<tag>:<src_mesh>.<src_prim>:<selector>[:<bone>] for vertices of that finish tag
         parts = a[4:].split(":")
         sm, sp = map(int, parts[1].split("."))
-        selector = parts[2] if parts[2] != "bone" else parts[2] + ":" + parts[3]
-        rest = parts[4:] if parts[2] == "bone" else parts[3:]
+        selector = parts[2] if parts[2] not in ("bone", "id") else parts[2] + ":" + parts[3]
+        rest = parts[4:] if parts[2] in ("bone", "id") else parts[3:]
         tag_rules[parts[0]] = (sm, sp, selector, rest[0] if rest else None)
     elif a.startswith("bonestyle="):
         finish, src = a[10:].split(":")
@@ -156,7 +156,7 @@ def first_use_order(grp):
     new_of = np.empty(len(order), np.int64)
     new_of[order] = np.arange(len(order))
     out = dict(grp)
-    for k in ("pos", "nrm", "uv", "tag"):
+    for k in ("pos", "nrm", "uv", "tag", "uv1", "tan"):
         if k in out:
             out[k] = out[k][order]
     out["idx"] = new_of[idx].astype(grp["idx"].dtype)
@@ -195,6 +195,9 @@ def select(src, selector):
         d = np.linalg.norm(read(src["POSITION"]) - np.array([float(x) for x in selector[5:].split(",")]), axis=1)
         d[read(src["NORMAL"])[:, 2] <= 0] = np.inf
         return d == d.min()
+    if selector.startswith("id:"):      # id:N: the vertices of material N (the car's own number, COLOR_0 alpha)
+        c = read(src["COLOR_0"])
+        return np.round(c[:, 3] * (1 if c.dtype == np.uint8 else 255)) == int(selector[3:])
     z = read(src["POSITION"])[:, 2]
     return z < float(selector[1:]) if selector[0] == "<" else z > float(selector[1:])
 
@@ -311,6 +314,10 @@ for mi, mesh in enumerate(g["meshes"]):
                     su, sv, ou, ov = own_uv[key]
                     u, v = uv[:, 0] - np.floor(uv[:, 0]), (1.0 - uv[:, 1]) - np.floor(1.0 - uv[:, 1])
                     arr = np.column_stack([u * su + ou, v * sv + ov])
+                if name == "TEXCOORD_1" and "uv1" in grp:   # grain: stock interiors run it at 0.165 per metre
+                    arr = np.where(np.isfinite(grp["uv1"]), grp["uv1"], arr).astype(np.float64)
+                if name == "TANGENT" and "tan" in grp:
+                    arr = np.where(np.isfinite(grp["tan"]), grp["tan"], arr).astype(np.float64)
                 new[name] = write(ai, arr)
             prim["attributes"] = new
             prim["indices"] = write(prim["indices"], idx.reshape(-1, 1))

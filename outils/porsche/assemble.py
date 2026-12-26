@@ -13,6 +13,20 @@ for g in(groups,work/'groups_mid'):   # verre feux 3 mm dehors, plaque dans loge
         d=dict(np.load(g/'lens_r.npz'));k=[i for i,t in enumerate(d['tags']) if 'taillight' in str(t)];m=np.isin(d['tag'],k)
         d['pos']=d['pos'].copy();d['pos'][m]+=(.003*d['nrm'][m]/np.linalg.norm(d['nrm'][m],axis=1,keepdims=True)).astype(d['pos'].dtype);np.savez(g/'lens_r.npz',**d)
         j['hinges']['plate_r']=[0.0,-2.232,-0.04];(g/'hinges.json').write_text(json.dumps(j,indent=1));print('verre decale',int(m.sum()))
+for g in(groups,work/'groups_mid'):   # vitre phare avant : 2e couche dans verre pare-brise (reflets), 2 mm devant ; verre de feu seul = invisible en jeu (24/12)
+    k=g/'glass_avant_phare.npz'
+    if not k.exists():shutil.copyfile(g/'glass.npz',k)
+    a,d=dict(np.load(k)),dict(np.load(g/'lens_r.npz'));ti=[i for i,t in enumerate(d['tags']) if 'headlight' in str(t)];m=np.isin(d['tag'],ti);at=np.cumsum(m)-1;f=d['idx'][m[d['idx']].all(1)]
+    n=d['nrm'][m]/np.linalg.norm(d['nrm'][m],axis=1,keepdims=True);b=[str(t) for t in a['tags']].index('glass@b.bodyshell');o=len(a['pos'])
+    lp,ln,lu,lf=d['pos'][m]+.002*n,n,d['uv'][m],at[f];place=(3100 if g is groups else 2335)-len(a['idx']);pas=.004   # case verre (octets index 15152 lointain) : simplifie vitre (grille) jusqu'a tenir
+    while len(lf)>place:
+        c=np.c_[np.round(lp/pas),ln@[0,.7,.7]>0].astype(int);_,r=np.unique(c,axis=0,return_inverse=True);r=r.ravel();q=np.bincount(r)[:,None]
+        moy=lambda x:np.stack([np.bincount(r,x[:,i]) for i in range(x.shape[1])],1)/q
+        t=r[at[f]];t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2])];_,u=np.unique(np.sort(t,1),axis=0,return_index=True);t=t[np.sort(u)]
+        if len(t)<=place:lp,ln,lu=moy(lp),moy(ln),moy(lu);ln/=np.linalg.norm(ln,axis=1,keepdims=True)+1e-9;lf=t;print('vitre lointaine simplifiee, pas',pas)
+        pas*=1.1;assert pas<.12
+    a['pos']=np.concatenate([a['pos'],lp.astype(a['pos'].dtype)]);a['nrm']=np.concatenate([a['nrm'],ln.astype(a['nrm'].dtype)]);a['uv']=np.concatenate([a['uv'],lu.astype(a['uv'].dtype)])
+    a['tag']=np.concatenate([a['tag'],np.full(len(lp),b,a['tag'].dtype)]);a['idx']=np.concatenate([a['idx'],(lf+o).astype(a['idx'].dtype)]);np.savez(g/'glass.npz',**a);print('vitre phares',g.name,len(lf),'tri, verre total',len(a['idx']),len(a['pos']))
 shutil.rmtree(frm,ignore_errors=True)
 for f,g,r in((frag,groups,prof['model_transplant']),(mid,work/'groups_mid',prof['mid']['model_transplant'])):
     I.run([sys.executable,T/'transplant_groups.py',export/nom/f'{f}.fragment',f,g,frm/nom/f'{f}.fragment',prof['bone'],*r])

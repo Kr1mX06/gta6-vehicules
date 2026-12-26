@@ -1,0 +1,6 @@
+GLB=2018_lamborghini_huracan_performante.glb
+FRAG=0814dd16a74f787f
+MID=a0469e0509a41059
+ARC=vehicles_cars_super
+ESSIEUX=1.291,-1.288,0.0085
+ALIAS=bonnet_mesh=boot_mesh,boot_mesh=bonnet_mesh,Interior=interior,headlight_l=drlight_lf,headlight_r=drlight_rf,headlight_l_glass=drlight_lf_glass,headlight_r_glass=drlight_rf_glass

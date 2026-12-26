@@ -1,0 +1,374 @@
+{
+ "volant_centre": [
+  -0.3546,
+  0.4553,
+  0.386
+ ],
+ "volant_normale": [
+  0.0,
+  -0.964,
+  0.2659
+ ],
+ "volant_angle_os": 12.0,
+ "sieges": {
+  "x": [
+   0.07,
+   0.7
+  ],
+  "y": [
+   -0.45,
+   0.55
+  ],
+  "z": [
+   -0.2,
+   0.75
+  ]
+ },
+ "plafond_z": 0.66,
+ "montant": [
+  0.5,
+  0.5
+ ],
+ "sol_z": -0.12,
+ "retro_int": [
+  [
+   -0.15,
+   0.4,
+   0.6
+  ],
+  [
+   0.15,
+   0.75,
+   0.75
+  ]
+ ],
+ "profil": "tempesta",
+ "noir": "cuir",
+ "capot": "boot_mesh",
+ "ecusson": 0,
+ "conducteur": [
+  0.06,
+  -0.04,
+  -0.1
+ ],
+ "verre": {
+  "hi": 3372,
+  "mid": 2196
+ },
+ "repartition": {
+  "groups": [
+   [
+    "trim_a",
+    "hab_a",
+    5200,
+    7250,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    9800,
+    11750,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran"
+    ]
+   ],
+   [
+    "lamps",
+    "lamps_r",
+    520,
+    500,
+    [
+     "taillight"
+    ],
+    []
+   ]
+  ],
+  "groups_mid": [
+   [
+    "trim_a",
+    "hab_a",
+    2550,
+    3120,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    5500,
+    5990,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran"
+    ]
+   ],
+   [
+    "lamps",
+    "lamps_r",
+    522,
+    438,
+    [
+     "taillight"
+    ],
+    []
+   ]
+  ]
+ },
+ "places": {
+  "groups": {
+   "trim_a": [
+    31990,
+    29463
+   ],
+   "trim_b": [
+    25654,
+    23691
+   ]
+  },
+  "groups_mid": {
+   "trim_a": [
+    17639,
+    13890
+   ],
+   "trim_b": [
+    15380,
+    12779
+   ]
+  }
+ },
+ "relief": [
+  {
+   "centre": [
+    0,
+    2.22,
+    0.135
+   ],
+   "rayon": 0.06,
+   "uv": [
+    0.5,
+    0.47,
+    1,
+    1
+   ],
+   "vers": "paint",
+   "os": "bodyshell",
+   "h": 0.0009,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0,
+    -1.976,
+    0.485
+   ],
+   "rayon": 0.12,
+   "uv": [
+    0,
+    0,
+    1,
+    0.22
+   ],
+   "vers": "paint",
+   "os": "bodyshell",
+   "h": 0.0009,
+   "image": "ecussons2.png"
+  },
+  {
+   "centre": [
+    0,
+    2.347,
+    -0.168
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.42,
+    0,
+    0.83,
+    0.16
+   ],
+   "vers": "paint",
+   "os": "bodyshell",
+   "h": 0.0006
+  },
+  {
+   "centre": [
+    -0.322,
+    -1.924,
+    0.766
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.42,
+    0,
+    0.83,
+    0.16
+   ],
+   "vers": "paint",
+   "os": "bodyshell",
+   "h": 0.0006
+  },
+  {
+   "centre": [
+    0.322,
+    -1.924,
+    0.765
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.6,
+    0.36,
+    1,
+    0.48
+   ],
+   "vers": "paint",
+   "os": "bodyshell",
+   "h": 0.0006
+  },
+  {
+   "centre": [
+    -0.349,
+    -2.02,
+    0.222
+   ],
+   "rayon": 0.13,
+   "mat": "chrome",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    -0.924,
+    0.72,
+    -0.065
+   ],
+   "rayon": 0.12,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    -0.92,
+    0.9,
+    -0.12
+   ],
+   "rayon": 0.05,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    -0.89,
+    0.28,
+    -0.05
+   ],
+   "rayon": 0.65,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.349,
+    -2.02,
+    0.222
+   ],
+   "rayon": 0.13,
+   "mat": "chrome",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.924,
+    0.72,
+    -0.065
+   ],
+   "rayon": 0.12,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.92,
+    0.9,
+    -0.12
+   ],
+   "rayon": 0.05,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0.89,
+    0.28,
+    -0.05
+   ],
+   "rayon": 0.65,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  },
+  {
+   "centre": [
+    0,
+    -2.079,
+    0.189
+   ],
+   "rayon": 0.03,
+   "mat": "black",
+   "vers": "trim_b",
+   "os": "bodyshell"
+  }
+ ],
+ "base": "game/custom/super/furia/out/vehicles_cars_super.rpf",
+ "couleur": {
+  "hi": "1.6",
+  "mid": "1.6",
+  "taille": [
+   512,
+   512
+  ],
+  "texture": "392",
+  "volant": {
+   "de": [
+    0,
+    2.22,
+    0.14
+   ],
+   "larg": 0.042
+  }
+ }
+}

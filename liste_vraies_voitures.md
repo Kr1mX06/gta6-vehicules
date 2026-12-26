@@ -94,6 +94,31 @@ Correspondances jeu / vraie voiture = choix proposes, changeables.
 | Yosemite 1500 | Chevrolet Silverado Z71 2019 (lourd) | https://sketchfab.com/3d-models/652324cc8a974d3a9869ce2b0f3beaaa |
 | Bison | Ram 1500 TRX 2021 | https://sketchfab.com/3d-models/372fbf37230c46eca1997841bfaf0758 |
 
+## COMPACTES (demande 25/12 : modernes de France, Clio etc.)
+
+| Voiture du jeu | Vraie voiture | Lien |
+|---|---|---|
+| Akane | Renault Clio 6 2026 | https://sketchfab.com/3d-models/2026-renault-clio-c956c2b52e6b4b5ebf5e50eb29b6afb6 |
+| Feroci | Renault Clio 5 restylee 2024 | https://sketchfab.com/3d-models/2024-renault-clio-5556b5741cf24e408dc03396d6d4caee |
+| Blista Compact | Peugeot 208 2021 (tonielpro520, CC BY) | https://sketchfab.com/3d-models/2021-peugeot-208-c3a458884cf7434fa99b2172c96061a4 |
+| Raiden | Tesla Model S Plaid 2021 (option) | https://sketchfab.com/3d-models/tesla-model-s-plaid-2021-with-interior-4092546f8f60417bb401fe5a8a39032b |
+
+## MODERNES EUROPE (demande 25/12 ; places proposees, remplacent choix plus haut pour ces voitures)
+
+| Voiture du jeu | Vraie voiture | Lien |
+|---|---|---|
+| Jugular | Audi RS6 Avant GT 2024 | https://sketchfab.com/3d-models/2024-audi-rs6-avant-gt-e74dce0d5b294381a979627513ca9f30 |
+| Schafter | BMW M5 Touring 2025 | https://sketchfab.com/3d-models/2025-bmw-m5-g99-touring-2a9a46b0d2a34dd4947be27ce6c98d3d |
+| ? | BMW M3 Touring 2023 | https://sketchfab.com/3d-models/2023-bmw-m3-touring-f540fdbc0d93435d96ef354f01720dc0 |
+| Cypher | BMW M2 2023 | https://sketchfab.com/3d-models/2023-bmw-m2-g87-coupe-7a608716b25b4589a8cc323e9cbd1e8d |
+| Sugoi | VW Golf R 2025 | https://sketchfab.com/3d-models/2025-volkswagen-golf-r-d1a0e38cbb2b4cb3b0da13c2ccdcf730 |
+| ? | Audi RS3 Sportback 2021 | https://sketchfab.com/3d-models/2021-audi-rs3-sportback-1b18ab388433438fabc3b0fd19b3f572 |
+| ? | VW Golf GTI 2024 | https://sketchfab.com/3d-models/2024-volkswagen-golf-gti-97d5cd2cde504393b7e19b69b9cadff4 |
+| ? | Peugeot 308 2022 (lourd) | https://sketchfab.com/3d-models/2022-peugeot-308-0d9c9c265bec42678bfc269c1a8cebc3 |
+| V-STR | Peugeot 508 PSE 2021 (lourd) | https://sketchfab.com/3d-models/2021-peugeot-508-pse-1770104e89f84a8f9ce4a0fd9ae131ac |
+| Astron | Peugeot 3008 (lourd) | https://sketchfab.com/3d-models/peugeot-3008-03bb3202bcfc4a1bae4e2ecb421f8c90 |
+| XLS | Peugeot 5008 (publie 2025, lourd) | https://sketchfab.com/3d-models/peugeot-5008-7224a5836c874e609936977f7ff54f82 |
+
 ## Pas proposees
 
 Motos, velos, bateaux, helicos, avions, camions : squelette different, jamais essaye. Voitures jeu sans equivalent net ou sans bon modele gratuit : laissees de cote (Hermes, Manana, Tulip, Chino, Windsor...).

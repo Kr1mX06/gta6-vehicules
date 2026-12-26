@@ -14,21 +14,12 @@
 
 ## Modèles 3D utilisés
 
-Auteurs et licences lus sur Sketchfab le 24/12/2026.
+Auteurs et licences lus sur Sketchfab le 24/12/2026, revérifiés dans les fichiers le 26/12/2026 (sauf Porsche : fichier retravaillé, sans cette information).
 
 | Modèle | Auteur | Licence |
 |---|---|---|
 | [2015-bmw-i8 Xs car](https://sketchfab.com/3d-models/95fba3ee763a4bb286ed30a5c1650326) | JaDin854040565 ([JaDin854040565](https://sketchfab.com/JaDin854040565)) | CC BY |
 | [2019 Porsche 911 Carrera S Cabriolet (992)](https://sketchfab.com/3d-models/7d3b9ae0f8014d58a9e8547b5c29aef9) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
-
-- BMW i8 : mise en ligne par JaDin854040565. D'après les notes du projet, le modèle vient de **vecarz**. Le contour « i8 » (`bmw_i8_embleme.npz`) en est tiré.
-- Porsche 911 : la page indique « Based on a Racing Master 3d model » et crédite [GM25](https://www.facebook.com/p/GM25-100042237200164/).
-- Changements : découpe par pièces, mise à l'échelle, allègement, lettres et feux refaits.
-
-## Modèles repérés, pas encore utilisés
-
-| Modèle | Auteur | Licence |
-|---|---|---|
 | [2019 McLaren Senna](https://sketchfab.com/3d-models/6924eb7b4dde44b19d87c8c31edc74b4) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
 | [2020 Ferrari F8 Tributo](https://sketchfab.com/3d-models/8a86c4d634f64f8b8ee836bc93fa6ac8) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2023 Ferrari SF90 XX Stradale](https://sketchfab.com/3d-models/2c80c667232544649328cf3589921bcd) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
@@ -36,6 +27,15 @@ Auteurs et licences lus sur Sketchfab le 24/12/2026.
 | [2019 Bugatti Divo](https://sketchfab.com/3d-models/7849e9f9cf2347c28fb5e41b1629991c) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2022 Lamborghini Aventador LP780-4 Ultimae](https://sketchfab.com/3d-models/714a8795e58442258f96bd364b9096b1) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
 | [2016 Pagani Huayra BC](https://sketchfab.com/3d-models/013a102992cb4dda9035e018b7a6addb) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
+
+- BMW i8 : mise en ligne par JaDin854040565. D'après les notes du projet, le modèle vient de **vecarz**. Le contour « i8 » (`bmw_i8_embleme.npz`) en est tiré.
+- Porsche 911 : la page indique « Based on a Racing Master 3d model » et crédite [GM25](https://www.facebook.com/p/GM25-100042237200164/).
+- Changements : découpe par pièces, mise à l'échelle, allègement, lettres, feux, logos, jantes et matières refaits.
+
+## Modèles repérés, pas encore utilisés
+
+| Modèle | Auteur | Licence |
+|---|---|---|
 | [2017 Dodge Viper ACR Vooodoo II](https://sketchfab.com/3d-models/47f754ac79e641ada46b4b060cccb3fc) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2015 Dodge Charger SRT Hellcat](https://sketchfab.com/3d-models/d3e9b042718c48a99b661d003abdf004) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 | [2020 Ferrari 812 GTS](https://sketchfab.com/3d-models/91ed463e1c6a4ef688e97cc011873fe0) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |

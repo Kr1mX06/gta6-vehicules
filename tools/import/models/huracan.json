@@ -1,0 +1,259 @@
+{
+ "about": "Lamborghini Huracan Performante 2018 (user's GLB, credits in game/custom/super/tempesta/src). Objects are the car's parts by name.",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180,
+  "drop_objects": [
+   "Icosphere",
+   "FendersR 6_M_CarPaint_Max.004_0",
+   "FendersR 6_M_Opaque_PlasticRoughBlack_Max_0",
+   "FendersR 6_M_Chassis_Max.002_0",
+   "FendersR 6_M_LightGlass_Clear_Low_0",
+   "FendersR 6_M_Light_Max_0",
+   "FendersR 6_M_Badge_Max.001_0",
+   "BumperChassisR 6_M_Chassis_Max.002_0",
+   "BumperChassisR 6.001_M_Chassis_Max.002_0"
+  ]
+ },
+ "wheels": {
+  "objects": [
+   "WheelFL",
+   "WheelRL",
+   "3DWheel1A",
+   "Calliper"
+  ],
+  "hubs": [
+   [
+    -0.83,
+    1.31,
+    0.215
+   ],
+   [
+    0.83,
+    1.31,
+    0.215
+   ],
+   [
+    -0.83,
+    -1.315,
+    0.215
+   ],
+   [
+    0.83,
+    -1.315,
+    0.215
+   ]
+  ]
+ },
+ "materials": [
+  [
+   "LicensePlate",
+   "drop"
+  ],
+  [
+   "CarPaint_Trim",
+   "black"
+  ],
+  [
+   "CarPaint_Max",
+   "paint"
+  ],
+  [
+   "GlassOpaque",
+   "glass"
+  ],
+  [
+   "LightGlass_Red",
+   "lens"
+  ],
+  [
+   "LightGlass_Clear",
+   "glass"
+  ],
+  [
+   "Light_Max",
+   "lamp"
+  ],
+  [
+   "LightBucket",
+   "lamp"
+  ],
+  [
+   "Engine_",
+   "engine"
+  ],
+  [
+   "Interior",
+   "interior"
+  ],
+  [
+   "SeatBelt",
+   "interior"
+  ],
+  [
+   "Chassis_Max",
+   "underside"
+  ],
+  [
+   "Badge_",
+   "badge"
+  ],
+  [
+   "Aluminum",
+   "chrome"
+  ],
+  [
+   "Nickel",
+   "chrome"
+  ],
+  [
+   "Chrome",
+   "chrome"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "object_parts": [
+  [
+   "DoorL",
+   "door"
+  ],
+  [
+   "DoorR",
+   "door"
+  ],
+  [
+   "MirrorL",
+   "mirror"
+  ],
+  [
+   "MirrorR",
+   "mirror"
+  ],
+  [
+   "MirrorBase",
+   "mirror"
+  ],
+  [
+   "Hood",
+   "bonnet"
+  ],
+  [
+   "Boot",
+   "boot"
+  ]
+ ],
+ "parts": {
+  "door": {
+   "abs_x": [
+    0.6,
+    1.0
+   ],
+   "inner_x_or_long": [
+    0.6,
+    0.8
+   ],
+   "y": [
+    -0.5,
+    0.93
+   ],
+   "z": [
+    0.05,
+    0.97
+   ],
+   "card_bone": "doorcard_%s_f"
+  },
+  "mirror": {
+   "abs_x_min": 0.85,
+   "centre_y": [
+    0.5,
+    0.9
+   ],
+   "centre_z": [
+    0.5,
+    0.8
+   ]
+  },
+  "bonnet": {
+   "roles": [
+    "paint"
+   ],
+   "y_min": 9,
+   "z_min": 0.5,
+   "min_width": 0.9,
+   "abs_centre_x_max": 0.3
+  },
+  "boot": {
+   "abs_x_max": 0.75,
+   "y": [
+    -2,
+    -0.4
+   ],
+   "z_min": 9,
+   "surface": 0.08
+  },
+  "seats": {
+   "abs_x": [
+    0.05,
+    0.72
+   ],
+   "y": [
+    -0.5,
+    0.55
+   ],
+   "z": [
+    0.05,
+    0.95
+   ]
+  },
+  "underside_z_max": 0.25,
+  "front_housing": "black",
+  "lamp_y": [
+   1.2,
+   -1.4
+  ],
+  "lens_front_y_min": 1.55,
+  "lens_rear_y_max": -1.6,
+  "floor_z_max": 0.0
+ },
+ "lamp_emissive": "game/custom/super/tempesta/tex/allume.png",
+ "split_lamps": true,
+ "fallback": {
+  "paintdoor": "trimdoor",
+  "int_a": "trim_a",
+  "int_b": "trim_a",
+  "int_c": "trim_a"
+ },
+ "badge": {
+  "all": true
+ },
+ "sharp_deg": 75,
+ "unseen": "game/custom/super/tempesta/masque.npz",
+ "sharp_by": {
+  "paint@": 32,
+  "lamp@": 180
+ },
+ "interior_texture": "Interior_SetPFC",
+ "grey_from": 0.5,
+ "interior_looks": [
+  [
+   "*colour",
+   "rouge",
+   null
+  ],
+  [
+   "*grey",
+   "metal",
+   null
+  ],
+  [
+   "*dark",
+   "cuir",
+   null
+  ]
+ ],
+ "fine_underside": false,
+ "fold_normals": true
+}

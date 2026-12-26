@@ -15,5 +15,7 @@ def run(t,q):
     for n,h,at in R:print('===',t,n,flush=True);subprocess.run([sys.executable,'tools/import/'+t,F,hex(at),f'{W}/fen/{n}{q}',D+h],check=True)
 tranche('_brut');run('retouches_os.py','_brut');tranche('_avant');run('fit_cells_bones.py','_avant');tranche('')
 subprocess.run([sys.executable,'tools/import/retouches_pieces.py',F,W+'/liste.json',W+'/from/vehicles_cars_sport.rpf','game/donor/vehicles_cars_sport/export/vehicles_cars_sport.rpf'],check=True)
+for n,h,at in R: subprocess.run([sys.executable,'tools/import/move_bones.py',F,F,str(at),f'{W}/fen/{n}','seat_dside_f=0,0,0.025','seat_pside_f=0,0,0.025'],check=True)
+tranche('')
 print('=== fenetre 31',flush=True);subprocess.run([sys.executable,'tools/research/reuse_window.py',W+'/fen/hi',W+'/fen/mid'])
 print('taille',os.path.getsize(F),'sha',hashlib.sha256(open(F,'rb').read()).hexdigest())

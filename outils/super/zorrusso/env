@@ -1,0 +1,6 @@
+GLB=2016_pagani_huayra_bc.glb
+FRAG=028aedf71471c6fd
+MID=a55d73b74a79f41c
+ARC=vehicles_cars_c06c9f37
+ESSIEUX=1.422,-1.325,-0.205
+ALIAS=bonnet_mesh=boot_mesh,boot_mesh=bonnet_mesh,Interior=interior,headlight_l=drlight_lf,headlight_r=drlight_rf,taillight_l_glass=taillight_glass_l,taillight_r_glass=taillight_glass_r,headlight_l_glass=drlight_glass_lf,headlight_r_glass=drlight_glass_rf

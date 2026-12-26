@@ -21,6 +21,7 @@ import sys
 import bmesh
 import bpy
 import mathutils
+import mathutils.kdtree
 import numpy as np
 from mathutils.bvhtree import BVHTree
 
@@ -42,7 +43,13 @@ imp = CM.get("import", {})
 M0 = mathutils.Matrix.Rotation(math.radians(imp.get("turn_z_deg", 0)), 4, "Z") @ mathutils.Matrix.Scale(imp.get("scale", 1), 4)
 
 wheel_objs, hubs = set(), []
-for name in CM["wheels"]["empties"]:
+for e in bpy.data.objects:    # map "drop_empties": other wheel parts (calipers) hung under their own empties
+    if any(e.name.startswith(p) for p in imp.get("drop_empties", [])):
+        wheel_objs.update(c.name for c in e.children_recursive)
+for h in CM["wheels"].get("hubs", []):    # no wheel empties in the file: hub centres in the model frame, wheel objects by name
+    hubs.append(mathutils.Vector(h))
+wheel_objs.update(o.name for o in bpy.data.objects if any(k in o.name for k in CM["wheels"].get("objects", [])))
+for name in CM["wheels"].get("empties", []):
     e = bpy.data.objects[name]
     hubs.append(M0 @ e.matrix_world.translation)
     for c in e.children_recursive:
@@ -124,7 +131,7 @@ pieces = []  # dict(obj, role, tris (n,3,3) model frame, bbox)
 SRC = []     # (corners, corner normals) of each object's triangles, model frame: the model's own shading
 BADGE = []   # (3 positions, 3 UVs) of each badge triangle, model frame
 for ob in [o for o in bpy.data.objects if o.type == "MESH"]:
-    if ob.name in imp.get("drop_objects", []) or ob.name in wheel_objs:
+    if ob.name in imp.get("drop_objects", []) or ob.name.startswith("Icosphere") or ob.name in wheel_objs:  # Icosphere.NNN: glTF importer bone shapes
         continue
     mat = ob.data.materials[0].name if ob.data.materials else ""
     key = ob.name + "|" + mat
@@ -196,6 +203,27 @@ for x in CM.get("extra", []):
     flat = tris.reshape(-1, 3)
     pieces.append({"obj": x["file"], "role": x["role"], "tris": tris, "lo": flat.min(0), "hi": flat.max(0), "lit": 1.0,
                    "fine": True})
+# doors modelled in one skin with the body (map "door_faces": .npz of triangle centres "c", model frame): cut out as pieces of their own
+if CM.get("door_faces"):
+    dc = np.load(CM["door_faces"])["c"]
+    kd = mathutils.kdtree.KDTree(len(dc))
+    for i, x in enumerate(dc):
+        kd.insert(x, i)
+    kd.balance()
+    cut, taken = [], 0
+    for pc in pieces:
+        on = np.array([kd.find(x)[2] < 5e-4 for x in pc["tris"].mean(1)]) if pc["role"] == "paint" else np.zeros(1, bool)
+        if not on.any():
+            cut.append(pc)
+            continue
+        cx = pc["tris"].mean(1)[:, 0]
+        for k, part in ((~on, None), (on & (cx < 0), "door_d"), (on & (cx >= 0), "door_p")):
+            if k.any():
+                f = pc["tris"][k].reshape(-1, 3)
+                cut.append({**pc, "tris": pc["tris"][k], "lo": f.min(0), "hi": f.max(0), **({"cut": part} if part else {})})
+        taken += int(on.sum())
+    pieces = cut
+    print(f"doors cut out of the body: {taken} of {len(dc)} triangles")
 print(f"{len(pieces)} pieces, {sum(len(p['tris']) for p in pieces)} triangles")
 
 
@@ -228,6 +256,8 @@ def within(v, rng):
 def part_of(pc):
     lo, hi, role = pc["lo"], pc["hi"], pc["role"]
     c = (lo + hi) / 2
+    if pc.get("cut"):
+        return pc["cut"]
     for pat, part, *roles in CM.get("object_parts", []):   # a model whose objects are already the car's parts
         if pat in pc["obj"] and (not roles or role in roles):
             pc["named"] = True
@@ -244,8 +274,11 @@ def part_of(pc):
     if (one_side and not any(s in pc["obj"] for s in d.get("not_objects", []))
             and ax0 >= d["abs_x"][0] and ax1 <= d["abs_x"][1]
             and (ax0 >= d["inner_x_or_long"][0] or hi[1] - lo[1] > d["inner_x_or_long"][1])
-            and lo[1] >= d["y"][0] and hi[1] <= d["y"][1] and lo[2] >= d["z"][0] and hi[2] <= d["z"][1]):
+            and lo[1] >= d["y"][0] and hi[1] <= (d.get("y_card", d["y"][1]) if role == "interior" and hi[1] - lo[1] > 0.6 else d["y"][1]) and lo[2] >= d["z"][0] and hi[2] <= d["z"][1]):
         return "door_" + side
+    for blo, bhi in d.get("boxes", []):    # door pieces the rule misses (roof part of a dihedral door), |x|
+        if one_side and ax0 >= blo[0] and ax1 <= bhi[0] and (lo[1:] >= blo[1:]).all() and (hi[1:] <= bhi[1:]).all():
+            return "door_" + side
     b = P["boot"]
     if max(abs(lo[0]), abs(hi[0])) <= b["abs_x_max"] and lo[1] >= b["y"][0] and hi[1] <= b["y"][1] and lo[2] >= b["z_min"]:
         return "boot"
@@ -256,6 +289,11 @@ def part_of(pc):
     return "body"
 
 
+if CM.get("interior_box"):    # trim pieces wholly in the cabin (buttons, vents, frames) belong with the interior
+    lo_, hi_ = (np.array(x, float) for x in CM["interior_box"])
+    for pc in pieces:
+        if pc["role"] == "black" and (pc["lo"] >= lo_).all() and (pc["hi"] <= hi_).all():
+            pc["role"], pc["look"] = "interior", ("noir", None)
 for pc in pieces:
     pc["part"] = part_of(pc)
 
@@ -297,6 +335,9 @@ def place(pc):
             return ("glass", "glass", bone) if part.startswith("door_") else ("trimdoor", "chrome", bone)
         if role in ("lamp", "lens"):
             return "trimdoor", "chrome", bone
+        if role == "interior" and P["door"].get("card_bone"):    # door cards as the game does them: a cabin slot, the door card's bone
+            fin, slot = pc.get("look") or (None, None)
+            return slot or "int_a", fin or "int", P["door"]["card_bone"] % DP(c[0])
         return "trimdoor", role if role in TRIM else "black", bone
     if part in ("bonnet", "boot"):
         bone = part + "_mesh"
@@ -350,6 +391,7 @@ def place(pc):
 # a donor without a slot for a group takes it into the next one (tags keep each part on its own bone)
 FALLBACK = {"int_c": "int_a", "int_b": "int_a", "paintdoor": "paint", "trimdoor": "trim_b", "lens_f": "lens_r",
             "lens_r": "lens_f", "trim_a": "trim_b"}
+FALLBACK.update(CM.get("fallback", {}))    # a car's own choice of the slot that takes another group in
 parts = {}  # group -> tag -> list of triangle arrays (donor frame)
 # big smooth panels (map "fine": boxes of loose pieces, model frame) are not thinned with the rest of their group:
 # the i8's black rear panel, cut to a quarter, looked dented in game (2026-12-24)
@@ -374,15 +416,17 @@ for pc in pieces:
     t = pc["tris"].reshape(-1, 3)
     t = (np.c_[t, np.ones(len(t))] @ FITN.T)[:, :3].reshape(-1, 3, 3)
     parts.setdefault(grp, {}).setdefault(f"{finish}@b.{bone}", []).append(t)
-    if is_fine(pc) or (LOOKS and grp == "trim_a" and pc["role"] != "interior"):
+    zone = CM.get("fine_zone")    # loose pieces wholly inside this box (model frame) keep all their triangles: a visible rear end
+    zone = zone and grp == "trim_b" and pc["role"] != "engine" and (np.array(pc["lo"]) > zone[0]).all() and (np.array(pc["hi"]) < zone[1]).all()
+    if zone or is_fine(pc) or (LOOKS and CM.get("fine_underside", True) and grp == "trim_a" and pc["role"] != "interior"):
         FINE.add(id(t))
 
 # hinges on the new body (donor frame): the doors' front edge, the boot's front top edge
 hinges = {}
-for grp in ("paintdoor",):
+for grp in ("paintdoor", "trimdoor"):
     for tag, ts in parts.get(grp, {}).items():
         bone = tag.split("@b.")[1]
-        if bone.startswith("door_"):
+        if tag.startswith("paint@") and bone.startswith("door_"):
             a = np.concatenate(ts).reshape(-1, 3)
             mid = a[(a[:, 2] > np.percentile(a[:, 2], 30)) & (a[:, 2] < np.percentile(a[:, 2], 70))]
             front = mid[mid[:, 1] > mid[:, 1].max() - 0.05]
@@ -459,7 +503,7 @@ def part_mesh(ts, name):
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
-    me.set_sharp_from_angle(angle=math.radians(SHARP))
+    me.set_sharp_from_angle(angle=math.radians(next((v for k, v in CM.get("sharp_by", {}).items() if k in name), SHARP)))
     for poly in me.polygons:
         poly.use_smooth = True
     ob = bpy.data.objects.new(name, me)
@@ -470,7 +514,7 @@ def part_mesh(ts, name):
 def corners(ob):
     ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
     me = ev.to_mesh()
-    me.set_sharp_from_angle(angle=math.radians(SHARP))
+    me.set_sharp_from_angle(angle=math.radians(next((v for k, v in CM.get("sharp_by", {}).items() if k in ob.name), SHARP)))
     me.calc_loop_triangles()
     cn = me.corner_normals
     key_index, pos, nrm, out = {}, [], [], []
@@ -498,13 +542,20 @@ SRC_TREE = BVHTree.FromPolygons(SRC_T.tolist(), np.arange(len(SRC_T)).reshape(-1
 SRC_T = SRC_T.reshape(-1, 3, 3)
 
 
+TIES = CM.get("fold_normals", False)
+
+
 def source_normals(pos, nrm):
     """Each vertex's normal read off the model's own surface: the nearest triangle that faces the same way."""
     out, hits = nrm.copy(), 0
     for i, (p, n) in enumerate(zip(pos, nrm)):
         best = None
         for _, fn, fi, d in SRC_TREE.find_nearest_range(mathutils.Vector(p), 0.008):
-            if fn.x * n[0] + fn.y * n[1] + fn.z * n[2] > 0.6 and (best is None or d < best[0]):
+            dot = fn.x * n[0] + fn.y * n[1] + fn.z * n[2]
+            if TIES:   # on a fold several faces touch the point: the one facing most like the vertex wins (white glints, 2026-12-24)
+                if dot > 0.6 and (best is None or d - 0.004 * dot < best[0]):
+                    best = (d - 0.004 * dot, fi)
+            elif dot > 0.6 and (best is None or d < best[0]):
                 best = (d, fi)
         if best is None:
             continue
@@ -599,6 +650,11 @@ for grp, (vb, tb) in budgets.items():
         bad = slivers(pos, idx)
         idx = idx[~bad]
         n_before = len(idx)
+        lo, hi = full[u][0].min(0) - 0.05, full[u][0].max(0) + 0.05  # decimate can throw a vertex far away: halving that triangle never ends
+        far = ~((pos >= lo) & (pos <= hi)).all(1)[idx].all(1)
+        if far.any():
+            print(f"  {u}: {int(far.sum())} triangles thrown outside the part dropped")
+            idx = idx[~far]
         pos, nrm, idx = split_long(pos, nrm, idx)
         split = len(idx) - n_before
         used = np.unique(idx)
@@ -631,7 +687,7 @@ if BADGE and "badge" in budgets:
     # roundel is the disc centred at (0.25, 0.75) of its atlas, in the glTF frame of the image embedded in
     # the .glb (the loose PNGs that came with it are upside down)
     rc = CM.get("badge", {}).get("roundel", [0.25, 0.75, 0.26])
-    order = np.nonzero(((cu - rc[0]) ** 2 + (cv - rc[1]) ** 2 < rc[2] ** 2) & (np.abs(T[:, :, 0].mean(1)) < 0.6))[0]
+    order = np.nonzero(((cu - rc[0]) ** 2 + (cv - rc[1]) ** 2 < rc[2] ** 2) & (np.abs(T[:, :, 0].mean(1)) < 0.6) | CM.get("badge", {}).get("all", False))[0]
     key_of, pos, uv, idx = {}, [], [], []
     kept = 0
     for i in order:

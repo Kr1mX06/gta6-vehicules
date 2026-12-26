@@ -1,0 +1,45 @@
+{
+ "carte": "huayra",
+ "coupes": {
+  "groups": {
+   "paint": "18000:26000",
+   "paintdoor": "2000:3200",
+   "trim_a": "60000:62000",
+   "trim_b": "45000:50000",
+   "trimdoor": "10800:10900",
+   "glass": "1750:2050",
+   "lamps": "1800:1950",
+   "lens_f": "600:700",
+   "lens_r": "1000:1000",
+   "housing": "1400:1300",
+   "badge": "900:1000"
+  },
+  "groups_mid": {
+   "paint": "9000:12000",
+   "paintdoor": "1200:1900",
+   "trim_a": "38000:36000",
+   "trim_b": "26000:27000",
+   "trimdoor": "5500:5500",
+   "glass": "1200:1400",
+   "lamps": "900:900",
+   "lens_f": "300:300",
+   "lens_r": "600:600",
+   "housing": "900:800",
+   "badge": "900:1000"
+  }
+ },
+ "cap": {
+  "groups": 62000,
+  "groups_mid": 38000
+ },
+ "fusion": [
+  [
+   "paint",
+   "trim_c"
+  ]
+ ],
+ "images": {
+  "ECUSSON": "game/custom/super/zorrusso/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ }
+}

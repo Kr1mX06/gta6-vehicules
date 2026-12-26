@@ -1,0 +1,218 @@
+{
+ "about": "Ferrari F8 Tributo 2020 by Ddiaz Design (Sketchfab, CC BY-NC-SA 4.0). Split by material, each panel is a loose piece. Boxes in the model frame: metres, +Y front, Z up, ground at 0.",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180,
+  "drop_objects": [
+   "Icosphere"
+  ],
+  "drop_empties": [
+   "Calliper"
+  ]
+ },
+ "wheels": {
+  "empties": [
+   "3DWheel Front L",
+   "3DWheel Front R",
+   "3DWheel Rear L",
+   "3DWheel Rear R"
+  ],
+  "objects": [
+   "_Wheel1", "CalliperGloss"
+  ]
+ },
+ "materials": [
+  [
+   "ManufacturerPlate",
+   "drop"
+  ],
+  [
+   "RED_GLASS",
+   "lens"
+  ],
+  [
+   "Paint_Material",
+   "paint"
+  ],
+  [
+   "Window_Material",
+   "glass"
+  ],
+  [
+   "LightA",
+   "lamp"
+  ],
+  [
+   "EngineA",
+   "engine"
+  ],
+  [
+   "Interior",
+   "interior"
+  ],
+  [
+   "Base_Material",
+   "underside"
+  ],
+  [
+   "BadgeA",
+   "badge"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "parts": {
+  "door": {
+   "abs_x": [
+    0.565,
+    0.975
+   ],
+   "inner_x_or_long": [
+    0.63,
+    0.8
+   ],
+   "y": [
+    -0.6,
+    0.78
+   ],
+   "z": [
+    0.17,
+    1.13
+   ],
+   "not_objects": [
+    "SeatBelt"
+   ],
+   "y_card": 0.8,
+   "card_bone": "doorcard_%s_f"
+  },
+  "mirror": {
+   "abs_x_min": 0.97,
+   "centre_y": [
+    0.3,
+    0.6
+   ],
+   "centre_z": [
+    0.7,
+    0.92
+   ]
+  },
+  "bonnet": {
+   "roles": [
+    "paint",
+    "black",
+    "chrome",
+    "accent"
+   ],
+   "y_min": 0.85,
+   "z_min": 0.5,
+   "min_width": 0.95,
+   "abs_centre_x_max": 0.3
+  },
+  "boot": {
+   "abs_x_max": 0.75,
+   "y": [
+    -1.95,
+    -0.6
+   ],
+   "z_min": 0.8,
+   "surface": 0.08
+  },
+  "seats": {
+   "abs_x": [
+    0.08,
+    0.7
+   ],
+   "y": [
+    -0.45,
+    0.5
+   ],
+   "z": [
+    0.14,
+    1.06
+   ]
+  },
+  "underside_z_max": 0.3,
+  "front_housing": "black",
+  "lamp_y": [
+   1.2,
+   -1.2
+  ],
+  "lens_front_y_min": 1.5,
+  "lens_rear_y_max": -1.9,
+  "floor_z_max": 0.0
+ },
+ "lamp_emissive": "game/custom/super/furia/tex/allume.png",
+ "split_lamps": true,
+ "fallback": {
+  "paintdoor": "trimdoor",
+  "int_a": "trim_a",
+  "int_b": "trim_a",
+  "int_c": "trim_a"
+ },
+ "badge": {
+  "all": true
+ },
+ "sharp_deg": 75,
+ "unseen": "game/custom/super/furia/masque.npz",
+ "interior_box": [
+  [
+   -0.84,
+   -0.72,
+   0.1
+  ],
+  [
+   0.84,
+   1.15,
+   1.18
+  ]
+ ],
+ "sharp_by": {
+  "paint@": 32
+ },
+ "interior_texture": "InteriorA",
+ "grey_from": 0.35,
+ "interior_looks": [
+  [
+   "*colour",
+   "rouge",
+   null
+  ],
+  [
+   "*grey",
+   "metal",
+   null
+  ],
+  [
+   "*dark",
+   "cuir",
+   null
+  ],
+  [
+   "Carbon",
+   "carbone",
+   null
+  ],
+  [
+   "InteriorTilling",
+   "tissu",
+   null
+  ]
+ ],
+ "fine_underside": false,
+ "fold_normals": true,
+ "fine_zone": [
+  [
+   -1.2,
+   -2.7,
+   0
+  ],
+  [
+   1.2,
+   -1.7,
+   1.1
+  ]
+ ],
+ "fine_share": 0.7
+}

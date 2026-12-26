@@ -1,0 +1,302 @@
+{
+ "volant_centre": [
+  -0.342,
+  0.51,
+  0.399
+ ],
+ "volant_angle_os": 12.0,
+ "sieges": {
+  "x": [
+   0.07,
+   0.72
+  ],
+  "y": [
+   -0.32,
+   0.66
+  ],
+  "z": [
+   -0.24,
+   0.74
+  ]
+ },
+ "plafond_z": 0.655,
+ "montant": [
+  0.5,
+  0.5
+ ],
+ "sol_z": -0.08,
+ "retro_int": [
+  [
+   -0.17,
+   0.38,
+   0.6
+  ],
+  [
+   0.15,
+   0.6,
+   0.8
+  ]
+ ],
+ "profil": "furia",
+ "capot": "boot_mesh",
+ "ecusson": 0,
+ "conducteur": [
+  0.015,
+  0.13,
+  0
+ ],
+ "verre": {
+  "hi": 2404,
+  "mid": 1644
+ },
+ "repartition": {
+  "groups": [
+   [
+    "trim_a",
+    "hab_a",
+    8980,
+    9120,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    21150,
+    20880,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    5250,
+    4650,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ],
+  "groups_mid": [
+   [
+    "trim_a",
+    "hab_a",
+    6100,
+    5350,
+    [
+     "steeringwheel",
+     "doorcard"
+    ],
+    [
+     "garniture",
+     "siege"
+    ]
+   ],
+   [
+    "trim_a",
+    "hab_b",
+    11130,
+    9500,
+    [
+     "interior"
+    ],
+    [
+     "planche",
+     "metal",
+     "plafond",
+     "sol",
+     "ecran",
+     "siege",
+     "siege2"
+    ]
+   ],
+   [
+    "trim_b",
+    "trim_c",
+    1780,
+    1400,
+    [
+     "bodyshell"
+    ],
+    [
+     "black"
+    ]
+   ]
+  ]
+ },
+ "places": {
+  "groups": {
+   "trim_a": [
+    40055,
+    37387
+   ],
+   "trim_b": [
+    17216,
+    17213
+   ]
+  },
+  "groups_mid": {
+   "trim_a": [
+    24905,
+    20324
+   ],
+   "trim_b": [
+    11742,
+    11087
+   ]
+  }
+ },
+ "relief": [
+  {
+   "centre": [
+    -0.919,
+    0.967,
+    0.358
+   ],
+   "rayon": 0.08,
+   "uv": [
+    0.6,
+    0.51,
+    1,
+    0.985
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0.919,
+    0.967,
+    0.357
+   ],
+   "rayon": 0.08,
+   "uv": [
+    0.6,
+    0.51,
+    1,
+    0.985
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0,
+    2.387,
+    0.173
+   ],
+   "rayon": 0.06,
+   "uv": [
+    0.355,
+    0.505,
+    0.61,
+    0.885
+   ],
+   "vers": "trim_b",
+   "os": "boot_mesh",
+   "h": 0.0011,
+   "plaque": 0.0004
+  },
+  {
+   "centre": [
+    0,
+    -2.06,
+    0.377
+   ],
+   "rayon": 0.07,
+   "uv": [
+    0,
+    0.5,
+    0.35,
+    1
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.0008
+  },
+  {
+   "centre": [
+    0,
+    -1.552,
+    0.544
+   ],
+   "rayon": 0.15,
+   "uv": [
+    0,
+    0.382,
+    1,
+    0.5
+   ],
+   "vers": "trim_b",
+   "os": "bodyshell",
+   "h": 0.003,
+   "eps": 0.0009
+  },
+  {
+   "centre": [
+    -0.342,
+    0.51,
+    0.399
+   ],
+   "rayon": 0.05,
+   "uv": [
+    0.735,
+    0,
+    1,
+    0.215
+   ],
+   "vers": "hab_a",
+   "os": "steeringwheel",
+   "h": 0.0008,
+   "plaque": 0.0004
+  }
+ ],
+ "base": "game/custom/super/vitello/out/vehicles_cars_super.rpf",
+ "couleur": {
+  "hi": "2.2",
+  "mid": "2.3",
+  "taille": [
+   512,
+   512
+  ],
+  "texture": "667",
+  "eps": 0.0055,
+  "sauf": [
+   [
+    0.833,
+    0.372,
+    -0.097,
+    0.1
+   ],
+   [
+    -0.833,
+    0.372,
+    -0.097,
+    0.1
+   ]
+  ]
+ }
+}

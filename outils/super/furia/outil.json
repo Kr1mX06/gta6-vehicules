@@ -1,0 +1,45 @@
+{
+ "carte": "f8_tributo",
+ "coupes": {
+  "groups": {
+   "paint": "12300:18000",
+   "paintdoor": "7800:11800",
+   "trim_a": "69500:66500",
+   "trim_b": "21000:20600",
+   "trimdoor": "5450:4900",
+   "glass": "1900:2300",
+   "lamps": "215:185",
+   "lens_f": "375:640",
+   "lens_r": "1500:1750",
+   "housing": "2150:2900",
+   "badge": "420:340"
+  },
+  "groups_mid": {
+   "paint": "8600:11500",
+   "paintdoor": "5400:7000",
+   "trim_a": "41000:34500",
+   "trim_b": "12300:11300",
+   "trimdoor": "2050:1650",
+   "glass": "1350:1600",
+   "lamps": "214:183",
+   "lens_f": "255:400",
+   "lens_r": "1000:1100",
+   "housing": "1300:1480",
+   "badge": "420:340"
+  }
+ },
+ "cap": {
+  "groups": 69500,
+  "groups_mid": 41000
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/furia/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ },
+ "fusion": [
+  [
+   "trimdoor",
+   "trim_c"
+  ]
+ ]
+}

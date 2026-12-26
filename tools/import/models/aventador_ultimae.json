@@ -1,0 +1,245 @@
+{
+ "about": "Lamborghini Aventador LP780-4 Ultimae by Ddiaz Design (Sketchfab, CC BY 4.0). Split by material, each panel is a loose piece. Boxes in the model frame: metres, +Y front, Z up, ground at 0.",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180,
+  "drop_objects": [
+   "Icosphere"
+  ]
+ },
+ "wheels": {
+  "empties": [
+   "polySurface1",
+   "polySurface481",
+   "polySurface1000",
+   "polySurface1438"
+  ]
+ },
+ "materials": [
+  [
+   "AventadorSJReward_2021_",
+   "drop"
+  ],
+  [
+   "WindowInside",
+   "drop"
+  ],
+  [
+   "ManufacturerPlate",
+   "drop"
+  ],
+  [
+   "RED_GLASS",
+   "lens"
+  ],
+  [
+   "ORANGE_GLASS",
+   "lens"
+  ],
+  [
+   "COLOR_2",
+   "black"
+  ],
+  [
+   "Color_3",
+   "accent"
+  ],
+  [
+   "Paint_Material",
+   "paint"
+  ],
+  [
+   "Window_Material",
+   "glass"
+  ],
+  [
+   "LightA",
+   "lamp"
+  ],
+  [
+   "EngineA",
+   "engine"
+  ],
+  [
+   "Carbon1_Geo",
+   "interior"
+  ],
+  [
+   "Interior",
+   "interior"
+  ],
+  [
+   "SeatBelt",
+   "interior"
+  ],
+  [
+   "Base_Material",
+   "underside"
+  ],
+  [
+   "BadgeA",
+   "badge"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "parts": {
+  "door": {
+   "abs_x": [
+    0.58,
+    1.0
+   ],
+   "inner_x_or_long": [
+    0.63,
+    0.8
+   ],
+   "y": [
+    -0.45,
+    0.93
+   ],
+   "z": [
+    0.19,
+    1.06
+   ],
+   "not_objects": [
+    "SeatBelt"
+   ],
+   "y_card": 1.02,
+   "card_bone": "doorcard_%s_f"
+  },
+  "mirror": {
+   "abs_x_min": 0.98,
+   "centre_y": [
+    0.55,
+    0.85
+   ],
+   "centre_z": [
+    0.75,
+    0.95
+   ]
+  },
+  "bonnet": {
+   "roles": [
+    "paint",
+    "black",
+    "chrome",
+    "accent"
+   ],
+   "y_min": 1.36,
+   "z_min": 0.49,
+   "min_width": 0.95,
+   "abs_centre_x_max": 0.3
+  },
+  "boot": {
+   "abs_x_max": 0.75,
+   "y": [
+    -2.15,
+    -0.6
+   ],
+   "z_min": 0.8,
+   "surface": 0.08
+  },
+  "seats": {
+   "abs_x": [
+    0.1,
+    0.7
+   ],
+   "y": [
+    -0.6,
+    0.45
+   ],
+   "z": [
+    0.12,
+    1.02
+   ]
+  },
+  "underside_z_max": 0.3,
+  "front_housing": "black",
+  "lamp_y": [
+   1.2,
+   -1.2
+  ],
+  "lens_front_y_min": 1.5,
+  "lens_rear_y_max": -1.95,
+  "floor_z_max": 0.0
+ },
+ "lamp_emissive": "game/custom/super/vitello/tex/allume.png",
+ "split_lamps": true,
+ "fallback": {
+  "paintdoor": "trimdoor",
+  "int_a": "trim_a",
+  "int_b": "trim_a",
+  "int_c": "trim_a"
+ },
+ "badge": {
+  "all": true
+ },
+ "sharp_deg": 75,
+ "unseen": "game/custom/super/vitello/masque3.npz",
+ "interior_box": [
+  [
+   -0.88,
+   -0.62,
+   0.1
+  ],
+  [
+   0.88,
+   1.25,
+   1.09
+  ]
+ ],
+ "sharp_by": {
+  "paint@": 32
+ },
+ "interior_texture": "InteriorA",
+ "grey_from": 0.35,
+ "interior_looks": [
+  [
+   "*colour",
+   "rouge",
+   null
+  ],
+  [
+   "*grey",
+   "metal",
+   null
+  ],
+  [
+   "*dark",
+   "cuir",
+   null
+  ],
+  [
+   "Carbon1_Geo",
+   "carbone",
+   null
+  ],
+  [
+   "InteriorTilling",
+   "tissu",
+   null
+  ],
+  [
+   "SeatBelt",
+   "ceinture",
+   null
+  ]
+ ],
+ "fine_underside": false,
+ "fold_normals": true,
+ "fine_zone": [
+  [
+   -1.2,
+   -2.7,
+   0.0
+  ],
+  [
+   1.2,
+   -1.75,
+   1.0
+  ]
+ ],
+ "fine_share": 0.7
+}

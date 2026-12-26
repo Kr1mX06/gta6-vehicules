@@ -1,0 +1,39 @@
+{
+ "carte": "sf90xx",
+ "coupes": {
+  "groups": {
+   "paint": "20500:27800",
+   "paintdoor": "4950:6700",
+   "trim_a": "60300:57000",
+   "trim_b": "30300:33300",
+   "trimdoor": "6700:6800",
+   "glass": "1980:2580",
+   "lamps": "4600:4100",
+   "lens_f": "1200:1300",
+   "lens_r": "980:1200",
+   "housing": "730:660",
+   "badge": "900:1000"
+  },
+  "groups_mid": {
+   "paint": "14600:18300",
+   "paintdoor": "3500:4350",
+   "trim_a": "32000:26400",
+   "trim_b": "21500:21000",
+   "trimdoor": "3900:3500",
+   "glass": "1580:2130",
+   "lamps": "1900:1550",
+   "lens_f": "600:560",
+   "lens_r": "800:820",
+   "housing": "570:500",
+   "badge": "900:1000"
+  }
+ },
+ "cap": {
+  "groups": 60300,
+  "groups_mid": 32000
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/italirsx/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ }
+}

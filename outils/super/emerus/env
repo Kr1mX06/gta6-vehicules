@@ -1,0 +1,6 @@
+GLB=2019_mclaren_senna.glb
+FRAG=7164f988d9c2a34d
+ARC=vehicles_cars_c06c9f37
+ESSIEUX=1.0648,-1.6208,0.0487
+ALIAS=Interior=interior,headlight_l=drlight_lf,headlight_r=drlight_rf
+MID=26b23cb7757c2446

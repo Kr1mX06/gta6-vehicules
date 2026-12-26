@@ -1,0 +1,6 @@
+GLB=2023_ferrari_sf90_xx_stradale.glb
+FRAG=58ab37f8234ffabd
+MID=6acd047416ddfab2
+ARC=vehicles_cars_sport
+ESSIEUX=1.3231,-1.3215,-0.0114
+ALIAS=bonnet_mesh=boot_mesh,boot_mesh=bonnet_mesh,Interior=interior,headlight_l=drlight_lf,headlight_r=drlight_rf,headlight_l_glass=drlight_lf_glass,headlight_r_glass=drlight_rf_glass

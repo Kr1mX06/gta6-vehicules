@@ -132,6 +132,29 @@ def main():
     with open(archive, "rb") as f:
         f.seek(start + 0x10)
         assert f.read(len(built.v)) == built.v, "archive and export differ"
+    # moving part that sticks out of its own cage (i8 bonnet: 22 cm past the Coquette's): its edge was stretched when the
+    # part shook on the road (in game 2026-12-25). Whole part in bone form then, on every slot alike.
+    loin = collections.Counter()
+    for m in built.models:
+        if m.level:
+            continue
+        for g in m.geometries:
+            if 33 not in g.channels or g.channels[33].size != 8 or g.count < 10:
+                continue
+            b = bones(g, built, m)
+            if b is None:
+                continue
+            names = [built.bone_name(int(x)) for x in b]
+            z = np.flatnonzero([n.startswith(("door", "bonnet")) for n in names])
+            if not len(z):
+                continue
+            names = [names[i] for i in z]
+            _, off, kind = fit(g.positions()[z], names, b[z], cells, rigid)
+            for n, o, k in zip(names, off, kind):
+                if k in ("bonnet", "left", "right"):
+                    loin[n] = max(loin[n], o)
+    hors = {n for n, o in loin.items() if o > 0.03}
+    print("moving parts off their cage:", {n: round(float(o), 3) for n, o in loin.items()}, "-> bone form:", sorted(hors))
     phys = start + 0x10 + len(built.v)
     with open(archive, "rb" if dry else "r+b") as f:
         for m in built.models:
@@ -148,7 +171,7 @@ def main():
                 # glass that moves with a door is in bone form on every stock car; in cell form the pane was drawn stretched
                 # between the open door and the body (in game 2026-12-24). Mirrors: stock ones have a cell of their own
                 own = {n for n in names if n.startswith("mirror_") or (g.shader_hash == GLASS and n.startswith("door"))}
-                c, off, kind = fit(g.positions(), names, b, cells, rigid | own)
+                c, off, kind = fit(g.positions(), names, b, cells, rigid | own | hors)
                 n = collections.Counter(kind.tolist())
                 print(f"M{m.index}g{g.index}: {int((old[:, 0] != c[:, 0]).sum())} of {g.count} change cell, "
                       f"off median {np.median(off):.3f} max {off.max():.3f} m, {dict(n)}")

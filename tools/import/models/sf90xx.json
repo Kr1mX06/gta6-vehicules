@@ -1,0 +1,254 @@
+{
+ "about": "Ferrari SF90 XX Stradale 2024 (user's GLB, credits in game/custom/super/italirsx/src). Doors are one skin with the body: cut out by portes.npz. Hub centres measured.",
+ "import": {
+  "scale": 100,
+  "turn_z_deg": 180,
+  "drop_objects": [
+   "Icosphere"
+  ],
+  "drop_empties": [
+   "Calliper",
+   "Combined_Cal"
+  ]
+ },
+ "wheels": {
+  "objects": [
+   "3DWheel1",
+   "Calliper"
+  ],
+  "hubs": [
+   [
+    -0.8438,
+    1.17,
+    0.347
+   ],
+   [
+    0.8438,
+    1.17,
+    0.347
+   ],
+   [
+    -0.8159,
+    -1.478,
+    0.347
+   ],
+   [
+    0.8159,
+    -1.478,
+    0.347
+   ]
+  ]
+ },
+ "materials": [
+  [
+   "ManufacturerPlate",
+   "drop"
+  ],
+  [
+   "WindowInside",
+   "drop"
+  ],
+  [
+   "RED_GLASS",
+   "lens"
+  ],
+  [
+   "phong1",
+   "accent"
+  ],
+  [
+   "Paint_Material",
+   "paint"
+  ],
+  [
+   "Window_Material",
+   "glass"
+  ],
+  [
+   "LightA",
+   "lamp"
+  ],
+  [
+   "EngineA",
+   "engine"
+  ],
+  [
+   "Interior",
+   "interior"
+  ],
+  [
+   "SeatBelt_Geo",
+   "interior"
+  ],
+  [
+   "MIRROR",
+   "chrome"
+  ],
+  [
+   "Base_Material",
+   "underside"
+  ],
+  [
+   "BadgeA",
+   "badge"
+  ],
+  [
+   "",
+   "black"
+  ]
+ ],
+ "parts": {
+  "door": {
+   "abs_x": [
+    0.5,
+    0.985
+   ],
+   "inner_x_or_long": [
+    0.6,
+    0.8
+   ],
+   "y": [
+    -0.62,
+    0.85
+   ],
+   "z": [
+    0.17,
+    1.15
+   ],
+   "not_objects": [
+    "SeatBelt_Geo"
+   ],
+   "y_card": 0.85,
+   "card_bone": "doorcard_%s_f"
+  },
+  "mirror": {
+   "abs_x_min": 0.98,
+   "centre_y": [
+    0.25,
+    0.65
+   ],
+   "centre_z": [
+    0.62,
+    0.95
+   ]
+  },
+  "bonnet": {
+   "roles": [
+    "paint",
+    "black",
+    "chrome",
+    "accent"
+   ],
+   "y_min": 1.0,
+   "z_min": 0.45,
+   "min_width": 0.95,
+   "abs_centre_x_max": 0.3
+  },
+  "boot": {
+   "abs_x_max": 0.55,
+   "y": [
+    -1.45,
+    -0.65
+   ],
+   "z_min": 0.85,
+   "surface": 0.08
+  },
+  "seats": {
+   "abs_x": [
+    0.05,
+    0.66
+   ],
+   "y": [
+    -0.7,
+    0.45
+   ],
+   "z": [
+    0.06,
+    1.05
+   ]
+  },
+  "underside_z_max": 0.3,
+  "front_housing": "black",
+  "lamp_y": [
+   1.4,
+   -1.7
+  ],
+  "lens_front_y_min": 1.5,
+  "lens_rear_y_max": -1.9,
+  "floor_z_max": 0.0
+ },
+ "lamp_emissive": "game/custom/super/italirsx/tex/allume.png",
+ "split_lamps": true,
+ "fallback": {
+  "paintdoor": "trimdoor",
+  "int_a": "trim_a",
+  "int_b": "trim_a",
+  "int_c": "trim_a"
+ },
+ "badge": {
+  "all": true
+ },
+ "sharp_deg": 75,
+ "unseen": "game/custom/super/italirsx/masque.npz",
+ "interior_box": [
+  [
+   -0.8,
+   -0.78,
+   0.05
+  ],
+  [
+   0.8,
+   1.1,
+   1.16
+  ]
+ ],
+ "sharp_by": {
+  "paint@": 32,
+  "lamp@": 180
+ },
+ "interior_texture": "InteriorA",
+ "grey_from": 0.5,
+ "interior_looks": [
+  [
+   "*colour",
+   "rouge",
+   null
+  ],
+  [
+   "*grey",
+   "metal",
+   null
+  ],
+  [
+   "*dark",
+   "cuir",
+   null
+  ],
+  [
+   "Carbon",
+   "carbone",
+   null
+  ],
+  [
+   "InteriorTilling",
+   "tissu",
+   null
+  ]
+ ],
+ "fine_underside": false,
+ "fold_normals": true,
+ "fine_zone": [
+  [
+   -1.2,
+   -2.5,
+   0
+  ],
+  [
+   1.2,
+   -1.75,
+   1.2
+  ]
+ ],
+ "fine_share": 0.5,
+ "door_faces": "game/custom/super/italirsx/portes.npz"
+}

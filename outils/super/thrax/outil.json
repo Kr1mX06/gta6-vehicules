@@ -1,0 +1,45 @@
+{
+ "carte": "divo",
+ "coupes": {
+  "groups": {
+   "paint": "16200:24300",
+   "paintdoor": "3450:5200",
+   "trim_a": "48000:50500",
+   "trim_b": "44000:50800",
+   "trimdoor": "10100:10300",
+   "glass": "1800:2200",
+   "lamps": "860:740",
+   "lens_f": "650:680",
+   "lens_r": "2200:2350",
+   "housing": "1480:1350",
+   "badge": "900:1000"
+  },
+  "groups_mid": {
+   "paint": "9000:11600",
+   "paintdoor": "2280:3000",
+   "trim_a": "28500:26000",
+   "trim_b": "27500:28300",
+   "trimdoor": "4800:4300",
+   "glass": "1250:1600",
+   "lamps": "660:390",
+   "lens_f": "215:205",
+   "lens_r": "1380:1090",
+   "housing": "1250:830",
+   "badge": "900:1000"
+  }
+ },
+ "cap": {
+  "groups": 47200,
+  "groups_mid": 28500
+ },
+ "images": {
+  "ECUSSON": "game/custom/super/thrax/ecussons.png",
+  "CADRAN": "game/custom/super/tex_jeu/500.png"
+ },
+ "fusion": [
+  [
+   "paint",
+   "trim_c"
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+GLB=2022_lamborghini_aventador_ultimae.glb
+FRAG=cc782a6096986729
+MID=8a9521423a19b516
+ARC=vehicles_cars_super
+ESSIEUX=1.3476,-1.3538,0.0067
+ALIAS=bonnet_mesh=boot_mesh,boot_mesh=bonnet_mesh,Interior=interior,headlight_l=drlight_lf,headlight_r=drlight_rf
