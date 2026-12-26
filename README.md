@@ -14,6 +14,8 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 | McLaren Senna 2019 | Emerus | [Ddiaz Design](https://sketchfab.com/3d-models/6924eb7b4dde44b19d87c8c31edc74b4) |
 | Bugatti Divo 2019 | Thrax | [Ddiaz Design](https://sketchfab.com/3d-models/7849e9f9cf2347c28fb5e41b1629991c) |
 
+**Refaire une voiture de zéro : [METHODE.md](METHODE.md)**
+
 ## Ajouté ici
 
 | Où | Quoi |
