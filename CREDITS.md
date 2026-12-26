@@ -81,6 +81,8 @@ Auteurs et licences lus sur Sketchfab le 24/12/2026, revérifiés dans les fichi
 | [2019 Chevrolet Silverado Trail Boss Z71](https://sketchfab.com/3d-models/652324cc8a974d3a9869ce2b0f3beaaa) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY |
 | [2021 Ram 1500 TRX](https://sketchfab.com/3d-models/372fbf37230c46eca1997841bfaf0758) | Ddiaz Design ([ddiaz-design](https://sketchfab.com/ddiaz-design)) | CC BY-NC-SA |
 
+Voitures d'Europe à venir : auteurs et licences dans [voitures-europe](voitures-europe/README.md).
+
 CC BY : citer l'auteur. CC BY-NC-SA : citer l'auteur, pas de vente, même licence pour ce qui en est tiré.
 
 ## Marques

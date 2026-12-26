@@ -27,11 +27,12 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 | `outils/jantes` | vraies jantes |
 | `outils/*.sh`, `openrage-wsl.cmd` | compiler les outils sous WSL, sans Docker |
 | `menu/ch_vraies.h` | page « Vraies voitures », déjà dans le [menu CHAMPION](https://github.com/Kr1mX06/gta6-menu-champion) version 17 |
+| `voitures-europe/` | suite : plan et 321 modèles de France et d'Europe |
 | `liste_vraies_voitures.md` | 51 modèles repérés pour la suite |
 
 Les scripts de `outils/` attendent le projet dans `C:\ps5-autoloader\krims-menu\vimod` et leurs fichiers dans `game/custom/`.
 Dans le projet, `outils/i8` s'appelle `game/custom/i8v11/outils`, `outils/porsche` s'appelle `game/custom/porsche/outils`, les autres gardent leur nom.
-Copie du 26/12/2026 : retouches encore en cours, derniers réglages pas tous vus en jeu.
+Copie du 26/12/2026 : retouches encore en cours, dernier lot posé sur la PS5 le 26/12/2026 à 06h46, retour en jeu attendu.
 
 ## Pas dans ce dépôt
 
