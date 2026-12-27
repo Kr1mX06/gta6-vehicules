@@ -182,7 +182,15 @@
   "tmax": 0.2,
   "image": {
    "6": "logos.png"
-  }
+  },
+  "petits": [
+   [
+    0.435,
+    2.32,
+    0.137,
+    0.05
+   ]
+  ]
  },
  "os_noms": {
   "taillight_l_glass": "brakelight_l_glass",

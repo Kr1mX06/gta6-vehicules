@@ -3,7 +3,7 @@
  "coupes": {
   "groups": {
    "paint": "12900:21000",
-   "trim_a": "62000:61000",
+   "trim_a": "50500:47000",
    "trim_b": "19900:23000",
    "trimdoor": "9700:10200",
    "glass": "1200:1440",
@@ -11,11 +11,12 @@
    "lens_f": "680:860",
    "lens_r": "825:815",
    "housing": "4200:4050",
-   "badge": "1000:960"
+   "badge": "1000:960",
+   "cache": "11500:14000"
   },
   "groups_mid": {
    "paint": "9440:14500",
-   "trim_a": "36500:32800",
+   "trim_a": "30500:26500",
    "trim_b": "15400:16200",
    "trimdoor": "3620:3260",
    "glass": "970:1215",
@@ -23,12 +24,13 @@
    "lens_f": "360:450",
    "lens_r": "488:466",
    "housing": "2480:2470",
-   "badge": "535:455"
+   "badge": "535:455",
+   "cache": "5800:6000"
   }
  },
  "cap": {
-  "groups": 56500,
-  "groups_mid": 33000
+  "groups": 50800,
+  "groups_mid": 31000
  },
  "logos": [
   "outils/relief.py",
@@ -41,5 +43,11 @@
   "ECUSSON": "game/custom/super/tex/relu/610.png",
   "CADRAN": "game/custom/super/tex_jeu/500.png"
  },
- "pose": "tools/console/pose_v10.sh"
+ "pose": "tools/console/pose_v10.sh",
+ "fusion": [
+  [
+   "trim_a",
+   "cache"
+  ]
+ ]
 }

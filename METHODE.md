@@ -158,6 +158,10 @@ Archive `vehicles_wheels`, la même pour toutes les voitures : **changer une jan
 
 Trop gros : `MARGE=0.98 python jante.py …`. La liste « quelle voiture, quelle jante » n'a pas été trouvée : reconnues sur photos, liste dans `relit.py`. La jante de la BMW n'a pas changé en jeu lors du premier essai.
 
+## Plaque sur une archive finie
+
+Dossier `plaques_krm`, après chaque assemblage : `images.py lit 405 101 392 759 601`, `compose.py`, `images.py neuf 405 101 392 759 601` (images de logos tassées, plaque ajoutée ; chaque `.bin` donne position, taille, puis octets à écrire dans une copie du paquet d'images), `pose_plaque.py <voiture> ecrit`, `cache.py <voiture>` (recule la plaque du jeu), puis `controle.py`. Retour : `annule.py <voiture>`. Archives et images se posent ensemble. Pas encore essayé en jeu.
+
 ## 8. Vérifier avant de poser
 
 - [ ] Taille de l'archive identique à l'originale, à l'octet près

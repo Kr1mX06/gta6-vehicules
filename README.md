@@ -29,13 +29,14 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 | `outils/porsche`, `outils/i8`, `outils/i8v12` à `i8v14` | fabrication de la 911 et de l'i8 (lettres, blasons, feux, plaque, vitres, rendus) |
 | `outils/super` | les autres : `voiture.py <nom> tout`, puis `outils/finit.sh <super, hyper ou sport>` ; `tout_refaire.sh` refait tout |
 | `outils/jantes` | vraies jantes |
+| `outils/plaques_krm` | plaque KRM 06 écrite dans une archive finie (i8, 911, RS6, M5, Huracán). Vérifiée sur PC, pas encore essayée en jeu |
 | `outils/*.sh`, `openrage-wsl.cmd` | compiler les outils sous WSL, sans Docker |
 | `menu/ch_vraies.h` | page « Vraies voitures », déjà dans le [menu CHAMPION](https://github.com/Kr1mX06/gta6-menu-champion) |
 | `voitures-europe/` | suite : plan et 321 modèles de France et d'Europe |
 | `liste_vraies_voitures.md` | 51 modèles repérés pour la suite |
 
 Les scripts de `outils/` attendent le projet dans `C:\ps5-autoloader\krims-menu\vimod` et leurs fichiers dans `game/custom/`.
-Dans le projet, `outils/i8` s'appelle `game/custom/i8v11/outils`, `outils/porsche` s'appelle `game/custom/porsche/outils`, les autres gardent leur nom.
+Dans le projet, `outils/i8` s'appelle `game/custom/i8v11/outils`, `outils/porsche` s'appelle `game/custom/porsche/outils`, `outils/plaques_krm` s'appelle `plaques_krm` à la racine, les autres gardent leur nom.
 Retouches encore en cours.
 
 ## Pas dans ce dépôt

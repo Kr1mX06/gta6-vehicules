@@ -478,7 +478,7 @@ for pc in pieces:
         continue
     grp, finish, bone = pl
     if CM.get("split_hidden") and pc.get("out", 1) <= 0.3:
-        grp = {"paint": "paintin", "paintdoor": "paintin", "trim_b": "cache"}.get(grp, grp)
+        grp = ({"trim_b": "cache"} if CM["split_hidden"] == "black" else {"paint": "paintin", "paintdoor": "paintin", "trim_b": "cache"}).get(grp, grp)
     seen = set()
     while grp not in budgets and grp in FALLBACK and grp not in seen:
         seen.add(grp)
