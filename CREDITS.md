@@ -1,5 +1,7 @@
 # Crédits
 
+Fichier par fichier, ce qui est à moi et ce qui est aux autres : [ORIGINE.md](ORIGINE.md).
+
 **Krimo (rimka_06510, GitHub Kr1mX06)** : choix des voitures, réglages, essais en jeu, page du menu.
 
 ## Base

@@ -42,4 +42,4 @@ Retouches encore en cours.
 
 Archives et données du jeu, modèles 3D (liens ci-dessus), logos et textures des marques, programmes compilés.
 
-Auteurs : [CREDITS.md](CREDITS.md)
+À moi, aux autres : [ORIGINE.md](ORIGINE.md) · Auteurs : [CREDITS.md](CREDITS.md)
