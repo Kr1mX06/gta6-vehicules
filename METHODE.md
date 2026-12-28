@@ -160,7 +160,15 @@ Trop gros : `MARGE=0.98 python jante.py …`. La liste « quelle voiture, quelle
 
 ## Plaque sur une archive finie
 
-Dossier `plaques_krm`, après chaque assemblage : `images.py lit 405 101 392 759 601`, `compose.py`, `images.py neuf 405 101 392 759 601` (images de logos tassées, plaque ajoutée ; chaque `.bin` donne position, taille, puis octets à écrire dans une copie du paquet d'images), `pose_plaque.py <voiture> ecrit`, `cache.py <voiture>` (recule la plaque du jeu), puis `controle.py`. Retour : `annule.py <voiture>`. Archives et images se posent ensemble. Pas encore essayé en jeu.
+Dossier `plaques_krm`, après chaque assemblage : `images.py lit 405 101 392 759 601`, `compose.py`, `images.py neuf 405 101 392 759 601` (images de logos tassées, plaque ajoutée ; chaque `.bin` donne position, taille, puis octets à écrire dans une copie du paquet d'images), `pose_plaque.py <voiture> ecrit`, `base_plaque.py <voiture> ecrit` (recule la plaque du jeu, dans le modèle de base aussi : ailleurs, c'est sans effet), puis `controle.py` et `trous.py <voiture>`. Retour : `annule.py <voiture>`. Archives et images se posent ensemble.
+
+Trois règles, apprises après des plantages :
+
+- **Ordre des sommets** : dans un paquet, chaque nouveau sommet est cité dans l'ordre, sans saut. Un seul trou fige le jeu. `trous.py` doit rendre une liste vide ; `bourrage.py` répare l'i8 et la M5.
+- **Jamais de triangle à trois sommets identiques** : le jeu n'en contient aucun. `egaux.py` les remplace.
+- **Changer le format d'une image** change aussi ses deux mots de réglage. `entrees.py` montre les bonnes valeurs, `bc1b.py` les applique.
+
+Pièce qui se lève avec le capot par erreur : `recoupe.py` (RS6, SF90), `f8_bord.py` (F8), `eclats.py` (Aventador).
 
 ## 8. Vérifier avant de poser
 
@@ -169,7 +177,7 @@ Dossier `plaques_krm`, après chaque assemblage : `images.py lit 405 101 392 759
 - [ ] Portes : chaque paquet de triangles suit un seul os (`tools/import/mots_os.py`), rendu portes ouvertes sans pièce étirée (`ouvre.py`, `ouvert9.py`)
 - [ ] Capots : pas de morceau de moteur collé dessus (`capot_net.py`)
 - [ ] Triangles : aucun ne cite un sommet à plus de 31 places en arrière (`tools/research/reuse_window.py`). Au-delà, **la puce graphique se bloque et le jeu gèle**
-- [ ] Plaque : celle du jeu ne traverse pas la nôtre (`plaques.py`, `plaques_cache.py`)
+- [ ] Plaque : celle du jeu ne traverse pas la nôtre (`plaques_krm/base_plaque.py`)
 - [ ] Planche de rendu regardée : avant, arrière, dedans
 
 ## 9. Poser et revenir en arrière

@@ -45,7 +45,8 @@ def fait(v,q,W):
         ar=np.array(m.vertices);y=P[ar,1].mean();note=(cout,)
         if best is None or note<best[0]:best=(note,k,a,vl,tr,cout)
     assert best,'aucun paquet';_,k,a,vl,tr,cout=best;m=g.meshlets[k];print(v,q,'paquet',k,'nv',len(vl),'/',m.nv,'nt',len(tr),'/',m.nt,'deplacement max %.2f mm'%(cout*1000),'pente %.2f'%b,'jeu derriere plaque %.0f a %.0f mm'%(ec.min()*1000,ec.max()*1000))
-    vl=vl+[vl[-1]]*(m.nv-len(vl));der=len(vl)-1;tr=tr+[[der]*3]*(m.nt-len(tr))
+    n0=len(vl);vl=vl+[vl[-1]]*(m.nv-n0);P_=list(range(n0,m.nv));R0=m.nt-len(tr);assert 3*R0>=len(P_)   # sommets de bourrage cites dans l'ordre, sinon processeur graphique fige (i8, 28/12)
+    P_+=[m.nv-1]*(3*R0-len(P_));tr=tr+[P_[3*i:3*i+3] for i in range(R0)]
     haut=-1
     for t in tr:
         haut=max(haut,*t);assert haut-min(t)<=31

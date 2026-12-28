@@ -1,5 +1,14 @@
 # Vraies voitures dans GTA VI (PS5)
 
+**English:** 11 real cars rebuilt for GTA VI on a jailbroken PS5 (`PPSA38500` 01.002.001), based on sainsaji's VI-VehicleMods. This repository holds the scripts, the method and the credits, not the game files or the 3D models. Work in progress, documentation in French.
+
+| | |
+|---|---|
+| ![Lamborghini Aventador Ultimae](docs/img/en_jeu/lamborghini.jpg) | ![Audi RS6 Avant GT](docs/img/en_jeu/rs6.jpg) |
+| ![BMW M5 Touring](docs/img/en_jeu/m5.jpg) | ![Ferrari SF90 XX](docs/img/en_jeu/sf90.jpg) |
+
+Captures en jeu, sur PS5.
+
 Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-VehicleMods) de **sainsaji**. Tout son historique est gardé dans ce dépôt, et son mode d'emploi est dans [README_VI-VehicleMods.md](README_VI-VehicleMods.md).
 
 | Voiture | Remplace | Modèle 3D |
@@ -29,7 +38,7 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 | `outils/porsche`, `outils/i8`, `outils/i8v12` à `i8v14` | fabrication de la 911 et de l'i8 (lettres, blasons, feux, plaque, vitres, rendus) |
 | `outils/super` | les autres : `voiture.py <nom> tout`, puis `outils/finit.sh <super, hyper ou sport>` ; `tout_refaire.sh` refait tout |
 | `outils/jantes` | vraies jantes |
-| `outils/plaques_krm` | plaque KRM 06 écrite dans une archive finie (i8, 911, RS6, M5, Huracán). Vérifiée sur PC, pas encore essayée en jeu |
+| `outils/plaques_krm` | plaque KRM 06 (i8, 911, RS6, M5, Huracán), et réparations dans une archive finie : auvent, éclats, ordre des sommets |
 | `outils/*.sh`, `openrage-wsl.cmd` | compiler les outils sous WSL, sans Docker |
 | `menu/ch_vraies.h` | page « Vraies voitures », déjà dans le [menu CHAMPION](https://github.com/Kr1mX06/gta6-menu-champion) |
 | `voitures-europe/` | suite : plan et 321 modèles de France et d'Europe |
@@ -37,7 +46,11 @@ Travail de Krimo, construit sur [VI-VehicleMods](https://github.com/sainsaji/VI-
 
 Les scripts de `outils/` attendent le projet dans `C:\ps5-autoloader\krims-menu\vimod` et leurs fichiers dans `game/custom/`.
 Dans le projet, `outils/i8` s'appelle `game/custom/i8v11/outils`, `outils/porsche` s'appelle `game/custom/porsche/outils`, `outils/plaques_krm` s'appelle `plaques_krm` à la racine, les autres gardent leur nom.
-Retouches encore en cours.
+
+## Défauts connus
+
+- Une lame noire apparaît par moments près des essuie-glaces. Cause pas encore trouvée.
+- Audi RS6 : les couleurs du logo et de la plaque sortent grises.
 
 ## Pas dans ce dépôt
 
